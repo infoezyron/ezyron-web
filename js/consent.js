@@ -5,6 +5,8 @@
  *     <script type="text/plain" data-cookie-category="analytics" data-src="https://…"></script>
  *   Categorías: analytics, ads. Además se emite el evento `ezyron:consent` con la elección.
  * - Cualquier enlace o botón con [data-cookie-settings] abre la configuración.
+ * - Mientras la página no tenga ningún script opcional, no hay aviso ni interruptores: el panel solo informa
+ *   y no se guarda nada (no tiene sentido pedir permiso para algo que no existe).
  * - La elección dura 12 meses (la AEPD recomienda no superar 24) o hasta que cambie VERSION.
  */
 (() => {
@@ -41,8 +43,8 @@
 
   const banner = h(`
   <section class="ck" role="region" aria-label="Aviso de cookies" aria-hidden="true">
-    <div class="ck-top ck-mono"><span class="ck-dot"></span>Cookies · Tu punto de control</div>
-    <h2>Tú decides <span class="ck-serif">qué entra.</span></h2>
+    <div class="ck-top ck-mono"><span class="ck-dot"></span>Cookies</div>
+    <h2>Preferencias de cookies</h2>
     <p>Solo guardamos lo imprescindible para que la web funcione. No usamos cookies de publicidad ni de seguimiento, y si algún día medimos visitas será solo con tu permiso.</p>
     <div class="ck-row">
       <button type="button" class="ck-btn" data-ck="reject"><i></i>Rechazar todas</button>
@@ -58,24 +60,26 @@
   <div class="ckm" role="dialog" aria-modal="true" aria-labelledby="ckm-t" aria-hidden="true">
     <div class="ckm-bg" data-ck="close"></div>
     <div class="ckm-panel" tabindex="-1">
-      <div class="ckm-head ck-mono"><span><span class="ck-dot"></span>Configurar cookies</span><button type="button" class="ckm-x" data-ck="close" aria-label="Cerrar"></button></div>
-      <h2 id="ckm-t">Cada punto, <span class="ck-serif">a tu manera.</span></h2>
-      <p class="ckm-intro">Activa solo lo que quieras. Puedes cambiarlo cuando quieras desde «Configurar cookies», al pie de la web.</p>
+      <div class="ckm-head ck-mono"><span><span class="ck-dot"></span>Cookies</span><button type="button" class="ckm-x" data-ck="close" aria-label="Cerrar"></button></div>
+      <h2 id="ckm-t">Preferencias de cookies</h2>
+      <p class="ckm-intro ckm-opt">Activa solo lo que quieras. Puedes cambiarlo cuando quieras desde «Configurar cookies», al pie de la web.</p>
+      <p class="ckm-intro ckm-none">Esta web no usa cookies de analítica ni de publicidad, así que no hay nada que aceptar ni rechazar. Si algún día las añadimos, te pediremos permiso aquí antes de activarlas.</p>
       <div class="ckm-list">
         <div class="ckm-cat">
           <div class="ckm-cat-h"><h3>Técnicas</h3><span class="ck-mono ckm-tag">Siempre activas</span></div>
-          <p>Necesarias para que la web funcione y para recordar esta elección (<code>ezyron_consent</code>, en tu navegador, 12 meses). No identifican a nadie.</p>
+          <p>Necesarias para que la web funcione. Hoy solo se guarda en tu navegador, durante la visita, que ya viste la introducción (<code>ezyron_intro</code>). No identifican a nadie.</p>
         </div>
-        <div class="ckm-cat">
+        <div class="ckm-cat ckm-opt">
           <div class="ckm-cat-h"><h3 id="ck-l-an">Analíticas</h3><button type="button" class="ck-sw" role="switch" aria-checked="false" aria-labelledby="ck-l-an" data-cat="analytics"></button></div>
           <p>Contar visitas de forma agregada para mejorar la web. <span class="ck-mono">Ahora mismo no usamos ninguna.</span></p>
         </div>
-        <div class="ckm-cat">
+        <div class="ckm-cat ckm-opt">
           <div class="ckm-cat-h"><h3 id="ck-l-ad">Publicidad</h3><button type="button" class="ck-sw" role="switch" aria-checked="false" aria-labelledby="ck-l-ad" data-cat="ads"></button></div>
           <p>Medir campañas o mostrarte anuncios según tu navegación. <span class="ck-mono">Ahora mismo no usamos ninguna.</span></p>
         </div>
       </div>
-      <div class="ckm-foot">
+      <div class="ckm-foot ckm-none"><button type="button" class="ck-btn" data-ck="close"><i></i>Entendido</button></div>
+      <div class="ckm-foot ckm-opt">
         <button type="button" class="ck-btn" data-ck="reject"><i></i>Rechazar todas</button>
         <button type="button" class="ck-btn save" data-ck="save"><i></i>Guardar selección</button>
         <button type="button" class="ck-btn" data-ck="accept"><i></i>Aceptar todas</button>
@@ -122,7 +126,7 @@
     else if (a === 'reject') decide({ analytics: false, ads: false });
     else if (a === 'save') { const o = {}; sws().forEach(s => o[s.dataset.cat] = s.getAttribute('aria-checked') === 'true'); decide(o); }
     else if (a === 'config') openModal();
-    else if (a === 'close') { closeModal(); if (!read()) show(banner, true); }
+    else if (a === 'close') { closeModal(); if (!read() && modal.querySelector('.ck-sw')) show(banner, true); }
   });
   /* teclado: Escape cierra, el foco no se escapa del diálogo */
   modal.addEventListener('keydown', e => {
@@ -142,8 +146,11 @@
   window.ezyronCookies = { open: openModal, get: read, reset() { try { localStorage.removeItem(KEY); } catch (e) {} show(banner, true); } };
 
   const init = () => {
+    const hasOptional = !!document.querySelector('script[type="text/plain"][data-cookie-category]');
+    modal.querySelectorAll(hasOptional ? '.ckm-none' : '.ckm-opt').forEach(el => el.remove());
     document.body.append(ckRoot);
     show(banner, false); show(modal, false);
+    if (!hasOptional) { window.dispatchEvent(new CustomEvent('ezyron:consent', { detail: { analytics: false, ads: false } })); return; }
     const c = read();
     if (c) { apply(c); return; }
     /* el aviso llega cuando termina la pantalla de carga, como una escena más */

@@ -31,23 +31,21 @@ header{display:flex;justify-content:space-between;align-items:center;gap:20px;pa
 .back{display:inline-flex;align-items:center;gap:10px;padding:10px 16px 10px 13px;border:1px solid currentColor;border-radius:99px;text-decoration:none;font:500 13px var(--sans);transition:background .3s,color .3s}
 .back i{width:7px;height:7px;border-radius:50%;background:var(--red)}
 .back:hover{background:var(--cream);color:var(--ink)}
-main{max-width:860px;margin:0 auto;padding:clamp(60px,9vw,120px) var(--pad) clamp(70px,9vw,130px)}
+main{max-width:780px;margin:0 auto;padding:clamp(60px,9vw,120px) var(--pad) clamp(70px,9vw,130px)}
 .kick{display:flex;align-items:center;gap:10px;color:var(--red);margin-bottom:24px}
 .kick::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
 h1{font:800 clamp(44px,7vw,96px)/.9 var(--sans);letter-spacing:-.055em}
 h1 .serif{font-weight:400}
-.lead{margin-top:26px;color:var(--mute);font-size:clamp(16px,1.3vw,18px);max-width:56ch}
+.lead{margin-top:26px;color:rgba(240,232,220,.88);font-size:clamp(17px,1.4vw,19px);max-width:56ch}
 .meta{margin-top:20px;color:var(--mute)}
-.sum{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.sum div{padding:20px 18px 22px 0}
-.sum div+div{border-left:1px solid var(--line);padding-left:18px}
-.sum b{display:block;font:800 40px/1 var(--sans);letter-spacing:-.05em}
-.sum span{color:var(--mute)}
+.sum{margin-top:40px;padding:20px 22px;border:1px solid var(--line);border-radius:16px;list-style:none}
+.sum li{color:var(--cream);font-size:17px}
+.sum li+li{margin-top:8px}
 section{margin-top:clamp(48px,6vw,72px)}
 h2{font:700 clamp(24px,2.4vw,32px)/1.1 var(--sans);letter-spacing:-.035em;margin-bottom:16px;display:flex;gap:14px;align-items:baseline}
 h2 .mono{color:var(--red);flex:none}
 p+p,p+ul,ul+p{margin-top:14px}
-section p,section li{color:rgba(240,232,220,.82)}
+section p,section li{color:rgba(240,232,220,.9);font-size:17px;line-height:1.65}
 ul{padding-left:20px}
 li+li{margin-top:6px}
 li::marker{color:var(--red)}
@@ -85,14 +83,13 @@ footer a:hover{color:var(--cream)}
 <main>
   <span class="kick mono">Legal · Cookies</span>
   <h1>Política de <span class="serif">cookies.</span></h1>
-  <p class="lead">En ezyron.com solo usamos lo imprescindible para que la web funcione. No hay cookies de publicidad ni de seguimiento, y nada se activa sin tu permiso.</p>
-  <p class="meta mono">Última actualización: 27 de noviembre de 2026</p>
+  <p class="lead">En ezyron.com solo usamos lo imprescindible para que la web funcione. No hay cookies de publicidad ni de seguimiento.</p>
+  <p class="meta mono">Última actualización: 5 de diciembre de 2026</p>
 
-  <div class="sum">
-    <div><b>0</b><span class="mono">Cookies de terceros</span></div>
-    <div><b>0</b><span class="mono">Analítica o publicidad activas</span></div>
-    <div><b>1</b><span class="mono">Dato técnico: tu elección</span></div>
-  </div>
+  <ul class="sum">
+    <li>Solo un dato técnico, propio, que se borra al cerrar el navegador.</li>
+    <li>Ninguna cookie de terceros, de analítica ni de publicidad.</li>
+  </ul>
 
   <section>
     <h2><span class="mono">01</span>¿Qué son las cookies?</h2>
@@ -106,7 +103,7 @@ footer a:hover{color:var(--cream)}
       <table>
         <thead><tr><th>Nombre</th><th>Titular</th><th>Tipo</th><th>Finalidad</th><th>Duración</th></tr></thead>
         <tbody>
-          <tr><td data-l="Nombre"><code>ezyron_consent</code></td><td data-l="Titular">Ezyron (propia)</td><td data-l="Tipo">Técnica · almacenamiento local del navegador</td><td data-l="Finalidad">Recordar si aceptas, rechazas o configuras las cookies, para no volver a preguntarte en cada visita.</td><td data-l="Duración">12 meses</td></tr>
+          <tr><td data-l="Nombre"><code>ezyron_intro</code></td><td data-l="Titular">Ezyron (propia)</td><td data-l="Tipo">Técnica · almacenamiento de sesión del navegador</td><td data-l="Finalidad">Recordar que ya viste la introducción animada, para no repetirla al volver a la página de inicio durante la misma visita.</td><td data-l="Duración">Hasta cerrar el navegador</td></tr>
         </tbody>
       </table>
     </div>
@@ -115,23 +112,21 @@ footer a:hover{color:var(--cream)}
 
   <section>
     <h2><span class="mono">03</span>Cookies opcionales</h2>
-    <p>En el panel de configuración verás dos categorías opcionales, <strong>analíticas</strong> y <strong>publicidad</strong>. Ahora mismo están vacías: no cargan nada aunque las aceptes. Las mostramos para que, si algún día incorporamos alguna herramienta (por ejemplo, para contar visitas), ya tengas el control. Si eso ocurre, actualizaremos esta tabla con su nombre, titular y duración, y volveremos a pedirte permiso.</p>
+    <p>Hoy no usamos ninguna, así que no te pedimos que aceptes ni rechaces nada. Si en el futuro añadimos alguna, actualizaremos esta página y te pediremos permiso antes de activarla.</p>
   </section>
 
   <section>
     <h2><span class="mono">04</span>Enlaces y servicios externos</h2>
     <ul>
       <li><strong>Instagram</strong>: el enlace a @ezyron.studios solo te lleva a Instagram al pulsarlo. Desde ahí se aplica la política de cookies de Meta.</li>
-      <li><strong>Formulario de diagnóstico</strong>: enviar el formulario no instala cookies. Los datos que escribes solo se usan para responderte.</li>
+      <li><strong>Formulario de diagnóstico</strong>: enviar el formulario no instala cookies. Lo que escribes nos llega por correo a través de FormSubmit (formsubmit.co) y solo lo usamos para responderte.</li>
       <li><strong>Correo</strong>: el enlace a info.ezyron@gmail.com abre tu programa de correo.</li>
     </ul>
   </section>
 
   <section>
-    <h2><span class="mono">05</span>Cómo cambiar tu elección</h2>
-    <p>Puedes aceptar, rechazar o cambiar tu elección cuando quieras. Rechazar las cookies opcionales no te impide usar la web.</p>
-    <button type="button" class="cta" data-cookie-settings><i></i>Configurar cookies</button>
-    <p>También puedes borrar los datos guardados desde tu navegador: <a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener">Chrome</a>, <a href="https://support.mozilla.org/es/kb/Borrar%20cookies" target="_blank" rel="noopener">Firefox</a>, <a href="https://support.apple.com/es-es/guide/safari/sfri11471/mac" target="_blank" rel="noopener">Safari</a> o <a href="https://support.microsoft.com/es-es/microsoft-edge/eliminar-las-cookies-en-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" target="_blank" rel="noopener">Edge</a>.</p>
+    <h2><span class="mono">05</span>Cómo borrar los datos</h2>
+    <p>Puedes borrar los datos guardados desde tu navegador: <a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener">Chrome</a>, <a href="https://support.mozilla.org/es/kb/Borrar%20cookies" target="_blank" rel="noopener">Firefox</a>, <a href="https://support.apple.com/es-es/guide/safari/sfri11471/mac" target="_blank" rel="noopener">Safari</a> o <a href="https://support.microsoft.com/es-es/microsoft-edge/eliminar-las-cookies-en-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" target="_blank" rel="noopener">Edge</a>.</p>
   </section>
 
   <section>

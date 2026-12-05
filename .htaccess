@@ -27,8 +27,8 @@ ErrorDocument 404 /404.html
   # Solo HTTPS durante un año (también subdominios)
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
   # Política de contenido: solo recursos de ezyron.com. Única excepción:
-  # el envío del formulario a Web3Forms. Nada de scripts en línea.
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; manifest-src 'self'; worker-src 'none'; upgrade-insecure-requests"
+  # el envío del formulario a FormSubmit (formsubmit.co). Nada de scripts en línea.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formsubmit.co; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; manifest-src 'self'; worker-src 'none'; upgrade-insecure-requests"
   # Nadie puede meter la web en un iframe (clickjacking)
   Header always set X-Frame-Options "DENY"
   # El navegador no adivina tipos de fichero

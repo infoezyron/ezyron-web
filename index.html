@@ -98,7 +98,7 @@
       "itemOffered": {
        "@type": "Service",
        "name": "Automatización de procesos",
-       "description": "Flujos automáticos, integraciones y alertas que eliminan el trabajo repetitivo."
+       "description": "Pedidos, facturas e informes automáticos, con validación de datos, alertas ante incidencias y registro de cada paso."
       }
      },
      {
@@ -114,7 +114,7 @@
       "itemOffered": {
        "@type": "Service",
        "name": "Inteligencia artificial para empresas",
-       "description": "Agentes, asistentes y RAG conectados a tus datos reales para responder, clasificar y decidir."
+       "description": "Asistentes que consultan tus documentos, clasifican solicitudes y preparan respuestas con revisión humana cuando corresponde."
       }
      },
      {
@@ -122,7 +122,7 @@
       "itemOffered": {
        "@type": "Service",
        "name": "Diseño y desarrollo web",
-       "description": "Webs y productos digitales a medida, con movimiento y preparados para posicionar."
+       "description": "Webs a medida: identidad visual, diseño responsive, desarrollo, SEO técnico, publicación y mantenimiento."
       }
      }
     ]
@@ -144,10 +144,18 @@
    "mainEntity": [
     {
      "@type": "Question",
-     "name": "¿Qué hace Ezyron?",
+     "name": "¿Cuánto cuesta?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Somos un estudio de tecnología de Valladolid. Automatizamos procesos, desarrollamos software a medida, aplicamos inteligencia artificial a los datos de tu empresa y diseñamos páginas web que convierten."
+      "text": "Depende del alcance. Después del diagnóstico te enviamos una propuesta por escrito con lo que incluye, el precio y los plazos, antes de empezar nada."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Cuánto tarda un proyecto?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Depende del alcance, y el plazo exacto lo fijamos tras el diagnóstico. Como referencia, en un proyecto mediano: alrededor de una semana de diagnóstico, de dos a tres semanas de diseño y de cuatro a ocho de construcción. Una web sencilla o una automatización pequeña pueden estar en días o en pocas semanas."
      }
     },
     {
@@ -160,34 +168,34 @@
     },
     {
      "@type": "Question",
+     "name": "¿Os encargáis del dominio y el alojamiento?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Podemos encargarnos de registrar el dominio, el alojamiento y el certificado HTTPS, o trabajar con los que ya tengas. El dominio queda siempre a tu nombre."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿De quién es la web cuando termina el proyecto?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Tuya. La web, sus contenidos, tu marca y el dominio son de tu propiedad. Si algún día dejamos de trabajar juntos, te entregamos los accesos y una copia de seguridad completa."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Hacéis mantenimiento?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sí, con un contrato de mantenimiento aparte: vigilancia de la disponibilidad, copias de seguridad, actualizaciones, seguridad, corrección de errores y pequeños cambios de contenido, con un informe mensual. Lo que incluye queda por escrito."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "¿Trabajáis solo en Valladolid?",
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "Estamos en Valladolid y trabajamos con empresas de Castilla y León y del resto de España, en persona o en remoto."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "¿Cuánto tarda un proyecto?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Una semana para escuchar, dos o tres para diseñar y de cuatro a ocho para construir, con entregas en producción desde el primer sprint. Las automatizaciones pequeñas funcionan en días."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "¿También hacéis páginas web?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Sí. Diseño y desarrollo web a medida, con movimiento, rápida, preparada para posicionar en Google y conectada a tus sistemas."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "¿Cómo empiezo?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Cuéntanos en una frase qué tarea se repite en tu empresa. Te respondemos con un primer mapa: qué conectar, qué automatizar y por dónde empezar."
      }
     }
    ]
@@ -225,9 +233,10 @@ body::after{content:"";position:fixed;inset:-10%;pointer-events:none;z-index:90;
 .serif{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
 
 /* ---------- NAV ---------- */
-.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px var(--pad);color:var(--cream);transition:color .5s}
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px var(--pad);color:var(--cream)}
 .nav.light{color:var(--ink)}
-.nav{transition:color .5s,background-color .5s,padding .5s,backdrop-filter .5s}
+/* fondo y color de la cabecera explícitos para cada tema: el cambio es rápido y el texto nunca queda sobre un fondo de su mismo color */
+.nav{transition:color .2s,background-color .2s,padding .4s}
 .nav.solid{background:rgba(11,11,13,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding-top:14px;padding-bottom:14px}
 .nav.solid.light{background:rgba(240,232,220,.8)}
 .nav.solid.on-red{background:rgba(227,35,45,.86)}
@@ -236,10 +245,11 @@ body::after{content:"";position:fixed;inset:-10%;pointer-events:none;z-index:90;
 .brand svg g{fill:currentColor;transition:fill .5s}
 .brand .bdot{fill:var(--red);transition:fill .5s}
 .nav.on-red .brand .bdot{fill:var(--cream)}
-.nav-links{display:flex;gap:30px;align-items:center}
-.nav-links a{position:relative;opacity:.78;transition:opacity .25s}
+.nav-links{display:flex;gap:10px;align-items:center}
+.nav-links.mono{font:500 13px/1 var(--sans);letter-spacing:0;text-transform:none}
+.nav-links a{position:relative;opacity:.86;transition:opacity .25s;padding:12px 10px 12px 18px}
 .nav-links a:hover{opacity:1}
-.nav-links a::before{content:"";position:absolute;left:-12px;top:50%;width:5px;height:5px;border-radius:50%;background:var(--red);transform:translateY(-50%) scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.nav-links a::before{content:"";position:absolute;left:6px;top:50%;width:5px;height:5px;border-radius:50%;background:var(--red);transform:translateY(-50%) scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
 .nav.on-red .nav-links a::before{background:currentColor}
 .nav-links a:hover::before,.nav-links a.active::before{transform:translateY(-50%) scale(1)}
 .nav-links a.active{opacity:1}
@@ -249,20 +259,8 @@ body::after{content:"";position:fixed;inset:-10%;pointer-events:none;z-index:90;
 .nav.on-red .pill i{background:currentColor}
 .nav .menu-btn{display:none}
 
-/* progress rail */
-.rail{position:fixed;right:calc(var(--pad)*.42);top:50%;height:34vh;width:1px;transform:translateY(-50%);background:currentColor;opacity:1;z-index:40;color:rgba(240,232,220,.2);transition:color .5s}
-.rail.light{color:rgba(11,11,13,.2)}
-.rail b{position:absolute;left:50%;top:0;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--red);box-shadow:0 0 14px rgba(227,35,45,.8)}
-.rail.on-red b{background:var(--cream);box-shadow:none}
-
-/* cursor */
-.cursor,.cursor-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:100;border-radius:50%}
-.cursor{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--red)}
-.cursor-ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid rgba(240,232,220,.4);transition:width .35s,height .35s,margin .35s,background .35s,border-color .35s;display:grid;place-items:center}
-.cursor-ring span{font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);opacity:0;transition:opacity .25s;white-space:nowrap}
-.cursor-ring.big{width:92px;height:92px;margin:-46px 0 0 -46px;background:var(--cream);border-color:var(--cream)}
-.cursor-ring.big span{opacity:1}
-@media (hover:none),(pointer:coarse){.cursor,.cursor-ring{display:none}}
+/* utilidades */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 /* ---------- PINNED SECTIONS ---------- */
 .scrub{position:relative}
@@ -271,10 +269,16 @@ canvas.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
 [data-a]{will-change:opacity,transform,filter}
 
 /* ORIGEN */
-#origen{height:560vh}
+#origen{height:380vh}
 #origen .pin{background:radial-gradient(120% 90% at 50% 50%,#121215 0%,var(--ink) 60%)}
 .o-copy{position:absolute;left:var(--pad);bottom:calc(var(--pad)*.9);right:var(--pad);display:flex;justify-content:space-between;align-items:flex-end;gap:30px;pointer-events:none}
-.h-hero{font:800 clamp(46px,8.6vw,148px)/.86 var(--sans);letter-spacing:-.055em}
+.o-sub{margin-top:22px;max-width:44ch;font-size:clamp(15px,1.15vw,17px);line-height:1.45;color:var(--cream);opacity:.86}
+.o-cta{display:flex;align-items:center;gap:22px;margin-top:22px;pointer-events:auto;flex-wrap:wrap}
+.o-link{font-size:15px;border-bottom:1px solid rgba(240,232,220,.5);padding:6px 0 2px}
+.o-link:hover{border-color:var(--red)}
+.btn.red{background:var(--red);color:var(--cream);padding:14px 22px 14px 18px}
+.btn.red i{width:8px;height:8px;border-radius:50%;background:var(--cream)}
+.h-hero{font:800 clamp(44px,7.4vw,128px)/.86 var(--sans);letter-spacing:-.055em}
 .h-hero .serif{font-weight:400;letter-spacing:-.03em;color:var(--cream)}
 .o-meta{display:flex;flex-direction:column;gap:6px;text-align:right;color:var(--mute)}
 .scroll-hint{display:flex;align-items:center;gap:12px;color:var(--mute)}
@@ -289,10 +293,10 @@ canvas.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
 .o-coord{position:absolute;pointer-events:none;color:var(--mute);font-size:10px}
 
 /* SISTEMA */
-#sistema{height:680vh}
+#sistema{height:460vh}
 #sistema .pin{background:var(--ink)}
 #sistema .pin::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:var(--veil,1);background:linear-gradient(90deg,rgba(11,11,13,.92) 0%,rgba(11,11,13,.7) 30%,rgba(11,11,13,0) 48%)}
-.s-card,.s-index,.s-counter{z-index:2}
+.s-card,.s-index{z-index:2}
 @media (max-width:900px){#sistema .pin::after{background:linear-gradient(0deg,rgba(11,11,13,.95) 0%,rgba(11,11,13,.8) 34%,rgba(11,11,13,0) 52%)}}
 .s-card{position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);width:min(440px,38vw);pointer-events:none}
 .s-chapter{position:absolute;left:0;top:50%;width:100%;transform:translateY(-50%)}
@@ -301,37 +305,34 @@ canvas.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
 .s-chapter h2{font:800 clamp(40px,5.2vw,84px)/.9 var(--sans);letter-spacing:-.05em;margin-bottom:22px}
 .s-chapter h2 .serif{font-weight:400}
 .s-chapter p{color:var(--mute);font-size:clamp(15px,1.15vw,18px);max-width:36ch}
-.s-index{position:absolute;left:var(--pad);bottom:calc(var(--pad)*.9);display:flex;gap:22px;color:var(--mute)}
-.s-index span{display:flex;align-items:center;gap:8px;transition:color .4s}
-.s-index span i{width:6px;height:6px;border-radius:50%;border:1px solid currentColor;transition:background .4s,border-color .4s}
-.s-index span.on{color:var(--cream)}
-.s-index span.on i{background:var(--red);border-color:var(--red)}
-.s-counter{position:absolute;right:calc(var(--pad) + 20px);bottom:calc(var(--pad)*.9);text-align:right;color:var(--mute);pointer-events:none}
-.s-counter b{display:block;font:800 clamp(40px,5vw,80px)/1 var(--sans);letter-spacing:-.05em;color:var(--cream);font-variant-numeric:tabular-nums}
+.s-index{position:absolute;left:var(--pad);bottom:calc(var(--pad)*.9);display:flex;gap:6px;color:var(--mute)}
+.s-index button{display:flex;align-items:center;gap:8px;padding:10px 12px 10px 0;margin-right:10px;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;transition:color .3s}
+.s-index button:hover{color:var(--cream)}
+.s-index button i{width:6px;height:6px;border-radius:50%;border:1px solid currentColor;transition:background .3s,border-color .3s}
+.s-index button[aria-current="step"]{color:var(--cream)}
+.s-index button[aria-current="step"] i{background:var(--red);border-color:var(--red)}
 
 /* SERVICIOS */
 /* Servicios arranca 100vh antes, debajo de Sistema: al salir el rojo de Sistema ya está Servicios con su contenido, sin pantalla roja vacía */
 #sistema{z-index:2}
-#servicios{height:660vh;margin-top:-100vh;margin-top:-100svh;scroll-margin-top:-100vh;z-index:1}
+#servicios{height:460vh;margin-top:-100vh;margin-top:-100svh;scroll-margin-top:-100vh;z-index:1}
 #servicios .pin{background:var(--red);color:var(--ink)}
-.sv-word{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:900 clamp(80px,17vw,300px)/.8 var(--sans);letter-spacing:-.07em;white-space:nowrap;pointer-events:none;opacity:0}
-.sv-glyph{position:absolute;left:50%;top:50%;width:clamp(240px,34vmin,420px);aspect-ratio:1;margin:calc(clamp(240px,34vmin,420px)/-2) 0 0 calc(clamp(240px,34vmin,420px)/-2);pointer-events:none}
+.sv-word{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:900 clamp(80px,17vw,300px)/.8 var(--sans);letter-spacing:-.07em;white-space:nowrap;pointer-events:none;opacity:0;z-index:1}
+/* el dibujo va detrás de la palabra y suave, para que la palabra se lea entera */
+.sv-glyph{position:absolute;left:50%;top:50%;width:clamp(240px,34vmin,420px);aspect-ratio:1;margin:calc(clamp(240px,34vmin,420px)/-2) 0 0 calc(clamp(240px,34vmin,420px)/-2);pointer-events:none;z-index:0}
 .sv-glyph svg{width:100%;height:100%;overflow:visible;display:block}
-.sv-info{position:absolute;left:var(--pad);bottom:calc(var(--pad)*.9);width:min(420px,40vw);opacity:0}
+.sv-info{position:absolute;left:var(--pad);bottom:calc(var(--pad)*.9);width:min(440px,40vw);opacity:0;z-index:2}
 .sv-info .mono{margin-bottom:14px;display:block;opacity:.7}
 .sv-info h3{font:800 clamp(28px,2.8vw,44px)/.95 var(--sans);letter-spacing:-.045em;margin-bottom:12px}
 .sv-info p{font-size:15px;opacity:.78;max-width:38ch}
-.sv-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.sv-tags span{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:7px 11px;border:1px solid currentColor;border-radius:99px;opacity:.75}
-.sv-stat{position:absolute;right:calc(var(--pad) + 24px);top:calc(var(--pad) + 70px);text-align:right;opacity:0}
-.sv-stat b{display:block;font:800 clamp(48px,6vw,104px)/.9 var(--sans);letter-spacing:-.06em}
-.sv-stat span{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.7}
-.sv-note{position:absolute;right:calc(var(--pad) + 24px);top:calc(var(--pad) + 70px + clamp(80px,8vw,140px));opacity:.5;font-size:10px}
-.sv-pager{position:absolute;right:calc(var(--pad) + 24px);bottom:calc(var(--pad)*.9);display:flex;align-items:center;gap:10px}
+.sv-info p.sv-tags{margin-top:16px;font-size:11px;opacity:.7;max-width:none}
+.sv-stat{position:absolute;right:calc(var(--pad) + 24px);top:calc(var(--pad) + 70px);text-align:right;opacity:0;max-width:24ch;z-index:2}
+.sv-pager{position:absolute;right:var(--pad);bottom:calc(var(--pad)*.9 - 10px);display:flex;align-items:center;gap:2px;z-index:3}
+.sv-pager button{display:flex;align-items:center;gap:7px;padding:10px 8px;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;opacity:.62;transition:opacity .25s}
+.sv-pager button:hover,.sv-pager button[aria-current="true"]{opacity:1}
 .sv-pager i{width:7px;height:7px;border-radius:50%;border:1px solid currentColor;transition:background .3s,transform .3s}
-.sv-pager i.on{background:currentColor;transform:scale(1.3)}
-.sv-pager .mono{margin-right:8px}
-.sv-head{position:absolute;left:var(--pad);top:calc(var(--pad) + 70px);display:flex;gap:14px;align-items:center}
+.sv-pager button[aria-current="true"] i{background:currentColor;transform:scale(1.3)}
+.sv-head{position:absolute;left:var(--pad);top:calc(var(--pad) + 70px);display:flex;gap:14px;align-items:center;font-weight:500;z-index:2}
 .sv-head i{width:9px;height:9px;border-radius:50%;background:currentColor}
 
 /* spin helpers */
@@ -346,55 +347,56 @@ canvas.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
 @keyframes ripple{from{transform:scale(.25);opacity:.9}to{transform:scale(1);opacity:0}}
 
 /* MANIFIESTO */
-.manifesto{background:var(--cream);color:var(--ink);padding:clamp(110px,16vw,240px) var(--pad) clamp(90px,12vw,180px);position:relative}
+.manifesto{background:var(--cream);color:var(--ink);padding:clamp(100px,12vw,180px) var(--pad) clamp(80px,9vw,140px);position:relative}
 .manifesto .mono{display:flex;align-items:center;gap:10px;margin-bottom:40px;color:var(--red)}
 .manifesto .mono::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
 .mf-text{font:500 clamp(30px,4.6vw,76px)/1.02 var(--sans);letter-spacing:-.045em;max-width:17ch}
-.mf-text .w{opacity:.14;transition:opacity .2s}
-.mf-text .w.on{opacity:1}
+.mf-sub{margin-top:clamp(28px,3vw,44px);font:400 clamp(17px,1.5vw,22px)/1.45 var(--sans);letter-spacing:-.01em;max-width:46ch;opacity:.86}
 .mf-text .serif{font-weight:400}
-.mf-text .dotw{display:inline-block;width:.42em;height:.42em;border-radius:50%;background:var(--red);vertical-align:.08em;margin:0 .06em}
-.mf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(11,11,13,.14);border-top:1px solid rgba(11,11,13,.14);border-bottom:1px solid rgba(11,11,13,.14);margin-top:clamp(80px,10vw,150px)}
-.mf-grid div{background:var(--cream);padding:30px 26px 34px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;transition:background .4s,color .4s}
+.mf-text .dotw{display:inline-block;width:.42em;height:.42em;border-radius:50%;background:var(--red);vertical-align:.08em;margin:0 .06em;transform:scale(0);transition:transform .7s cubic-bezier(.34,1.56,.64,1) .2s}
+.mf-text.on .dotw{transform:scale(1)}
+.mf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(11,11,13,.14);border-top:1px solid rgba(11,11,13,.14);border-bottom:1px solid rgba(11,11,13,.14);margin-top:clamp(60px,7vw,110px)}
+.mf-grid div{background:var(--cream);padding:30px 26px 34px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;transition:background .4s,color .4s}
 .mf-grid div:hover{background:var(--ink);color:var(--cream)}
 .mf-grid b{font:800 clamp(40px,4vw,64px)/1 var(--sans);letter-spacing:-.05em}
 .mf-grid b sup{font-size:.4em;color:var(--red);vertical-align:top;margin-left:4px}
-.mf-grid span{font-size:14px;opacity:.7;max-width:24ch}
+.mf-grid span{font-size:15px;opacity:.8;max-width:26ch}
 
 /* MÉTODO */
-#metodo{height:420vh}
+#metodo{height:260vh}
 #metodo .pin{background:var(--cream);color:var(--ink)}
-.m-title{position:absolute;left:var(--pad);top:calc(var(--pad) + 76px);font:800 clamp(44px,6vw,100px)/.88 var(--sans);letter-spacing:-.055em}
+.m-head{position:absolute;left:var(--pad);top:calc(var(--pad) + 76px)}
+.m-title{font:800 clamp(44px,6vw,100px)/.88 var(--sans);letter-spacing:-.055em}
+.m-note{display:block;margin-top:22px;opacity:.6}
 .m-title .serif{font-weight:400}
 .m-line{position:absolute;left:var(--pad);right:var(--pad);top:58%;height:1px;background:rgba(11,11,13,.18)}
 .m-line .fill{position:absolute;left:0;top:0;height:1px;width:100%;transform:scaleX(0);transform-origin:0 0;background:var(--ink)}
 .m-line .runner{position:absolute;top:0;left:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(227,35,45,.35);animation:pulse 1.8s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 22px rgba(227,35,45,0)}100%{box-shadow:0 0 0 0 rgba(227,35,45,0)}}
 .m-step{position:absolute;top:58%;width:min(250px,22vw);transform:translateX(-4px);transition:opacity .5s}
-.m-step::before{content:"";position:absolute;left:0;top:-5px;width:9px;height:9px;border-radius:50%;background:var(--cream);border:1px solid var(--ink);transition:background .4s}
+/* las cuatro etapas se leen siempre; la actual se marca con el punto rojo */
+.m-step::before{content:"";position:absolute;left:0;top:-5px;width:9px;height:9px;border-radius:50%;background:var(--cream);border:1px solid var(--ink);transition:background .3s,border-color .3s,transform .3s}
 .m-step.on::before{background:var(--ink)}
-.m-step .mono{display:block;margin:30px 0 12px;opacity:.55}
-.m-step h4{font:800 clamp(24px,2.4vw,38px)/1 var(--sans);letter-spacing:-.045em;margin-bottom:10px}
-.m-step p{font-size:14px;opacity:.7}
-.m-step{opacity:.28}
-.m-step.on{opacity:1}
+.m-step.cur::before{background:var(--red);border-color:var(--red);transform:scale(1.5)}
+.m-step .mono{display:block;margin:30px 0 12px;opacity:.7}
+.m-step h3{font:800 clamp(24px,2.4vw,38px)/1 var(--sans);letter-spacing:-.045em;margin-bottom:10px}
+.m-step p{font-size:15px;opacity:.82}
 .m-big{position:absolute;right:calc(var(--pad) + 24px);top:calc(var(--pad) + 70px);font:900 clamp(90px,14vw,240px)/.8 var(--sans);letter-spacing:-.07em;color:transparent;-webkit-text-stroke:1px rgba(11,11,13,.3);font-variant-numeric:tabular-nums}
 
 /* MARQUEE */
-.marquee{background:var(--ink);color:var(--cream);overflow:hidden;padding:34px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.marquee-track{display:flex;width:max-content;animation:mq 34s linear infinite}
-.marquee span{font:800 clamp(40px,6vw,96px)/1 var(--sans);letter-spacing:-.05em;padding-right:.5em;display:flex;align-items:center;gap:.5em;white-space:nowrap}
+.marquee{background:var(--ink);color:var(--cream);overflow:hidden;padding:30px var(--pad);border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;justify-content:center}
+.marquee span{font:800 clamp(32px,4.4vw,72px)/1 var(--sans);letter-spacing:-.05em;display:flex;align-items:center;gap:.5em;white-space:nowrap}
 .marquee span .serif{font-weight:400}
 .marquee span i{width:.36em;height:.36em;border-radius:50%;background:var(--red);display:inline-block}
-@keyframes mq{to{transform:translateX(-50%)}}
 
 /* CIERRE */
-#cierre{height:340vh}
+#cierre{height:200vh}
 #cierre .pin{background:var(--ink);color:var(--ink)}
 /* el punto se recorta con clip-path (vectorial): sigue nítido al crecer a pantalla completa, sin bordes pixelados */
 .c-dot{position:absolute;inset:0;background:var(--red);clip-path:circle(20px at 50% 50%)}
 .c-copy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 var(--pad);gap:34px}
-.c-copy h2{font:800 clamp(56px,11vw,190px)/.84 var(--sans);letter-spacing:-.065em}
+.c-copy h2{font:800 clamp(56px,10vw,170px)/.84 var(--sans);letter-spacing:-.065em}
+.c-line{font-size:clamp(16px,1.3vw,19px);max-width:40ch;margin-top:-10px}
 .c-copy h2 .serif{font-weight:400}
 .c-copy .row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
 .btn{display:inline-flex;align-items:center;gap:12px;padding:18px 26px 18px 22px;border-radius:99px;font:600 15px var(--sans);letter-spacing:-.01em;transition:transform .35s cubic-bezier(.3,1.5,.5,1),background .3s,color .3s}
@@ -406,9 +408,9 @@ canvas.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
 .c-intro{position:absolute;left:50%;top:calc(50% + 70px);transform:translateX(-50%);color:var(--mute);text-align:center}
 
 /* FOOTER */
-footer{background:var(--ink);padding:clamp(70px,9vw,130px) var(--pad) 34px;border-top:1px solid var(--line)}
-.f-top{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:40px;padding-bottom:clamp(60px,8vw,120px)}
-.f-top h5{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
+footer{background:var(--ink);padding:clamp(60px,7vw,100px) var(--pad) 30px;border-top:1px solid var(--line)}
+.f-top{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:40px;padding-bottom:clamp(30px,4vw,60px)}
+.f-top .f-h{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
 .f-top a{display:block;font-size:15px;margin-bottom:8px;opacity:.85}
 .f-top a:hover{opacity:1;color:var(--red)}
 .f-top p{color:var(--mute);max-width:30ch;font-size:15px}
@@ -428,20 +430,13 @@ html.loading{overflow:hidden}
 .ld-ring .trk{stroke:rgba(240,232,220,.1)}
 .ld-ring .bar{stroke:var(--cream);stroke-dasharray:1;stroke-dashoffset:1}
 .loader.out .ld-ring{transition:transform .8s cubic-bezier(.7,0,.3,1);transform:translate(-50%,-50%) rotate(-90deg) scale(2.4)}
-.ld-num{position:absolute;left:50%;top:calc(50% + min(100vw,100svh)*.26);transform:translateX(-50%);text-align:center;color:var(--mute)}
-.ld-num b{display:block;font:500 13px var(--mono);letter-spacing:.2em;color:var(--cream);font-variant-numeric:tabular-nums;margin-bottom:8px}
-.ld-enter{position:absolute;left:50%;bottom:calc(var(--pad)*.9);transform:translateX(-50%);color:var(--cream);opacity:0;transition:opacity .6s;display:flex;align-items:center;gap:12px;background:none}
-.ld-enter.on{opacity:1}
-.ld-enter em{width:1px;height:28px;background:linear-gradient(var(--cream),transparent);position:relative;overflow:hidden}
-.ld-enter em::after{content:"";position:absolute;left:-2px;top:-6px;width:5px;height:5px;border-radius:50%;background:var(--red);animation:drip 1.8s cubic-bezier(.6,0,.3,1) infinite}
+.ld-skip{position:absolute;right:var(--pad);bottom:calc(var(--pad)*.9);color:var(--cream);opacity:.75;padding:12px 4px;border-bottom:1px solid rgba(240,232,220,.4);transition:opacity .2s}
+.ld-skip:hover,.ld-skip:focus-visible{opacity:1}
 .ld-brand{position:absolute;left:var(--pad);top:calc(var(--pad)*.6 + 8px);color:var(--mute)}
 
-/* cursor oculto hasta el primer movimiento */
-.cursor,.cursor-ring{opacity:0;transition:opacity .4s}
-body.has-pointer .cursor,body.has-pointer .cursor-ring{opacity:1}
 
 /* ---------- v2 · DOLOR ---------- */
-.pain{background:var(--cream);color:var(--ink);padding:clamp(110px,14vw,200px) var(--pad) clamp(90px,11vw,160px)}
+.pain{background:var(--cream);color:var(--ink);padding:clamp(100px,12vw,180px) var(--pad) clamp(80px,9vw,140px)}
 /* v4 · la sección clara pasa por encima del portátil (que se «guarda» detrás) y entra con un degradado, sin corte seco */
 .pain{position:relative;z-index:4}
 .pain::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:min(55vh,520px);pointer-events:none;
@@ -457,22 +452,27 @@ body.has-pointer .cursor,body.has-pointer .cursor-ring{opacity:1}
 .pain-card q::before{content:open-quote;color:var(--red)}
 .pain-card q::after{content:close-quote;color:var(--red)}
 .pain-card .src{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.5}
+/* las frases se leen enteras desde el principio: al entrar solo se dibuja un subrayado rojo bajo las palabras clave */
 .redact{position:relative;white-space:nowrap}
-.redact::after{content:"";position:absolute;inset:-2px -4px;background:var(--ink);transform:rotate(var(--r,0deg)) scaleX(1);transform-origin:right;transition:transform .4s cubic-bezier(.7,0,.3,1) var(--d,0ms)}
-.redact.open::after{transform:rotate(var(--r,0deg)) scaleX(0)}
-.redact[data-seal]{cursor:pointer}
+.redact::after{content:"";position:absolute;left:0;right:0;bottom:-.06em;height:.09em;min-height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.7,0,.3,1) var(--d,0ms)}
+.redact.open::after{transform:scaleX(1)}
 .pain-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:44px;flex-wrap:wrap}
 .pain-foot p{font:500 clamp(20px,1.8vw,28px)/1.2 var(--sans);letter-spacing:-.03em;max-width:30ch}
 .pain-foot p .serif{font-size:1.1em}
-.pain-foot .mono{opacity:.5}
+.pain-foot .mono{opacity:.65}
 
 /* ---------- v2 · CALCULADORA (una sola luz) ---------- */
-.calc{position:relative;overflow:hidden;background:radial-gradient(60% 55% at 78% 60%,rgba(227,35,45,.16),transparent 70%),var(--ink);padding:clamp(110px,14vw,200px) var(--pad);display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(40px,7vw,120px);align-items:center}
+.calc{position:relative;overflow:hidden;background:radial-gradient(60% 55% at 78% 60%,rgba(227,35,45,.1),transparent 70%),var(--ink);padding:clamp(100px,12vw,180px) var(--pad);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:center}
 .calc .lead{color:var(--mute);max-width:40ch;margin:22px 0 46px;font-size:clamp(15px,1.1vw,17px)}
 .field{margin-bottom:34px}
-.field label{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
-.field label span{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.field label output{font:800 26px var(--sans);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.fl{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:14px}
+.fl label{font-size:16px;line-height:1.3;color:rgba(240,232,220,.84)}
+.num{display:inline-flex;align-items:baseline;gap:4px;flex-shrink:0}
+.num em{font-style:normal;font-size:15px;color:var(--mute)}
+.num input{width:3.2ch;font:800 26px var(--sans);letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--cream);background:none;border:0;border-bottom:1px solid rgba(240,232,220,.3);text-align:right;padding:0 0 2px;-moz-appearance:textfield;appearance:textfield}
+.num input::-webkit-inner-spin-button,.num input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.num input:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:2px}
+.lim{display:flex;justify-content:space-between;margin-top:10px;font-size:11px;color:var(--mute)}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--red) var(--p,50%),rgba(240,232,220,.14) var(--p,50%));outline:none;cursor:pointer}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--cream);border:6px solid var(--red);box-shadow:0 0 0 6px rgba(227,35,45,.14);transition:transform .2s}
 input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--cream);border:6px solid var(--red)}
@@ -480,38 +480,58 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2)}
 input[type=range]:focus-visible{outline:2px solid var(--red);outline-offset:8px}
 .result{position:relative;text-align:left}
 .result .mono{color:var(--mute);display:block;margin-bottom:10px}
-.result .big{font:900 clamp(96px,13vw,220px)/.8 var(--sans);letter-spacing:-.07em;font-variant-numeric:tabular-nums;display:flex;align-items:flex-start;gap:.04em}
+.result .big{font:900 clamp(80px,10vw,180px)/.8 var(--sans);letter-spacing:-.06em;font-variant-numeric:tabular-nums;display:flex;align-items:flex-start;gap:.04em}
+/* hueco reservado para la cifra más larga (800): el texto de debajo no salta */
+.result .big span{display:inline-block;min-width:3.1ch;text-align:left}
 .result .big small{font:400 .3em var(--serif);font-style:italic;letter-spacing:0;margin-top:.25em}
 .result .row{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin-top:34px}
 .result .row div{padding:18px 0}
 .result .row div+div{border-left:1px solid var(--line);padding-left:22px}
 .result .row b{display:block;font:800 clamp(28px,2.6vw,40px)/1 var(--sans);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.result .row span{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.result .row span{font-size:14px;line-height:1.35;color:var(--mute);display:block;margin-top:6px}
+.calc-f{margin-top:20px;font-size:14px;line-height:1.5;color:var(--mute);max-width:52ch}
 .note{font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;opacity:.5;margin-top:20px;display:block}
-.btn.light{background:var(--red);color:var(--cream);box-shadow:0 8px 30px rgba(227,35,45,.45);margin-top:30px}
+.btn.light{background:var(--red);color:var(--cream);margin-top:28px}
 .btn.light i{width:8px;height:8px;border-radius:50%;background:var(--cream)}
 
 /* ---------- v2 · CONTACTO (continúa el rojo del cierre) ---------- */
 .contact{background:var(--red);color:var(--ink);padding:clamp(70px,9vw,140px) var(--pad) clamp(90px,11vw,160px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,120px)}
 .contact .kick{color:var(--ink)}
 .contact .side{display:flex;flex-direction:column;justify-content:space-between;gap:40px}
-.contact .side p{font-size:16px;max-width:36ch;opacity:.8}
-form.lead-form{display:grid;gap:26px;align-content:start}
+.contact .side p{font-size:17px;max-width:36ch;opacity:.9}
+/* el formulario va sobre crema dentro del bloque rojo: contraste alto en etiquetas, campos y errores */
+form.lead-form{display:grid;gap:24px;align-content:start;background:var(--cream);color:var(--ink);padding:clamp(24px,3vw,44px);border-radius:14px;position:relative}
+.lead-form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .lf{display:grid;gap:8px}
-.lf span{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.65}
-.lf input,.lf textarea{font:500 clamp(20px,1.7vw,26px)/1.3 var(--sans);letter-spacing:-.02em;color:var(--ink);background:none;border:0;border-bottom:1px solid rgba(11,11,13,.35);padding:8px 0 12px;outline:none;resize:none;border-radius:0;transition:border-color .3s}
-.lf input::placeholder,.lf textarea::placeholder{color:rgba(11,11,13,.38)}
-.lf input:focus,.lf textarea:focus{border-color:var(--ink)}
-.lf input:invalid:not(:placeholder-shown){border-color:var(--cream)}
+.lf label,.lf-kind legend{font-size:14px;font-weight:600}
+.lf input,.lf textarea{font:500 clamp(18px,1.5vw,22px)/1.3 var(--sans);letter-spacing:-.01em;color:var(--ink);background:none;border:0;border-bottom:1.5px solid rgba(11,11,13,.55);padding:8px 0 10px;outline:none;resize:vertical;border-radius:0;transition:border-color .3s}
+.lf input::placeholder,.lf textarea::placeholder{color:rgba(11,11,13,.5)}
+.lf input:focus,.lf textarea:focus{border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
+.lf [aria-invalid="true"]{border-color:var(--red-deep)}
+.lf-err{font-size:14px;color:var(--red-deep);font-weight:600;min-height:0}
+.lf-err:empty{display:none}
+.lf-kind{border:0;display:flex;flex-wrap:wrap;gap:8px}
+.lf-kind legend{margin-bottom:10px;padding:0}
+.lf-kind label{position:relative;cursor:pointer}
+.lf-kind input{position:absolute;opacity:0;width:1px;height:1px}
+.lf-kind span{display:inline-block;padding:9px 15px;border:1.5px solid rgba(11,11,13,.5);border-radius:99px;font-size:14px;font-weight:500;transition:background .2s,color .2s,border-color .2s}
+.lf-kind input:checked+span{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.lf-kind input:focus-visible+span{outline:2px solid var(--red);outline-offset:3px}
+.lf-priv{font-size:13px;line-height:1.5;opacity:.75}
+.lf-priv a{text-decoration:underline}
+.lead-form button[disabled]{opacity:.6;cursor:wait}
 .form-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:6px}
 .form-row .note{margin:0}
-.form-msg{font:500 13px var(--mono);letter-spacing:.06em;min-height:1em}
+.form-msg{font-size:15px;font-weight:600;min-height:1em}
+.form-msg a{text-decoration:underline}
+.form-msg.err{color:var(--red-deep)}
+.lead-form .note{opacity:.7}
 
 /* ---------- v3 · PREGUNTAS (SEO: texto rastreable, sin romper la contención) ---------- */
 .faq{background:var(--ink);padding:clamp(90px,11vw,160px) var(--pad);display:grid;grid-template-columns:1fr 1.35fr;gap:clamp(40px,7vw,120px);border-top:1px solid var(--line)}
 .faq h2{font:800 clamp(34px,4.2vw,64px)/.92 var(--sans);letter-spacing:-.05em;max-width:12ch}
 .faq h2 .serif{font-weight:400}
-.faq-side p{margin-top:28px;color:var(--mute);line-height:1.8}
+.faq-side p{margin-top:28px;color:var(--mute)}
 .faq-list{border-top:1px solid var(--line)}
 .fq{border-bottom:1px solid var(--line)}
 .fq summary{list-style:none;display:grid;grid-template-columns:44px 1fr 18px;align-items:center;gap:12px;padding:22px 0;cursor:pointer}
@@ -524,8 +544,7 @@ form.lead-form{display:grid;gap:26px;align-content:start}
 .fq summary i::after{transform:rotate(90deg)}
 .fq[open] summary i::after{transform:rotate(0)}
 .fq[open] summary i::before{background:var(--red)}
-.fq p{padding:0 30px 26px 56px;max-width:62ch;color:var(--mute);font-size:15px;line-height:1.6;animation:fqIn .5s cubic-bezier(.16,1,.3,1)}
-@keyframes fqIn{from{opacity:0;transform:translateY(-6px)}}
+.fq p{padding:0 30px 26px 56px;max-width:62ch;color:rgba(240,232,220,.8);font-size:16px;line-height:1.6}
 @media (max-width:900px){.faq{grid-template-columns:1fr}.fq p{padding-left:0;padding-right:0}}
 
 .f-legal{display:flex;gap:22px;flex-wrap:wrap}
@@ -533,7 +552,7 @@ form.lead-form{display:grid;gap:26px;align-content:start}
 .f-legal a:hover{color:var(--cream)}
 /* ---------- v4 · WEBS · el punto se convierte en un portátil 3D dibujado en línea; se abre, enseña una web y se cierra ---------- */
 /* arranca 100vh antes, encima del final de Origen: el punto de Origen pasa a ser el de la tapa */
-#webs{height:440vh;margin-top:-100vh;margin-top:-100svh;z-index:3}
+#webs{height:340vh;margin-top:-100vh;margin-top:-100svh;z-index:3}
 #webs .pin{background:radial-gradient(120% 90% at 50% 50%,#121215 0%,var(--ink) 60%)}
 .lp-glow{position:absolute;left:50%;top:46%;width:min(1300px,140vw);aspect-ratio:1.5;transform:translate(-50%,-50%);pointer-events:none;opacity:0;
   background:radial-gradient(50% 50% at 50% 50%,rgba(200,105,61,.22),rgba(110,139,116,.10) 45%,transparent 70%)}
@@ -585,11 +604,12 @@ form.lead-form{display:grid;gap:26px;align-content:start}
 .lp-hint span{display:flex;align-items:center;gap:12px}
 .lp-dot{position:absolute;left:50%;top:50%;border-radius:50%;background:var(--red);box-shadow:0 0 30px rgba(227,35,45,.7);pointer-events:none}
 @media (max-width:900px){
-  #webs{height:400vh}
+  #webs{height:300vh}
   .lp-copy{left:var(--pad);right:var(--pad);max-width:none;bottom:calc(var(--pad) + 26px)}
   .lp-copy h2{font-size:clamp(34px,9.4vw,50px)}
   .lp-copy p{font-size:14px}
   .lp-hint{display:none}
+  .lp-top span:first-child{display:none}
   .lp-spk{background-size:4px 4px}
   .lp .f{border-width:1px}
 }
@@ -620,7 +640,7 @@ form.lead-form{display:grid;gap:26px;align-content:start}
 .ms-cursor{position:absolute;left:0;top:0;width:22px;height:22px;z-index:4;pointer-events:none;opacity:0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
 
 /* ---------- v2 · PIE: marca gigante ---------- */
-.f-mark{grid-column:1/-1;order:9;margin-top:clamp(60px,8vw,120px)}
+.f-mark{grid-column:1/-1;order:9;margin-top:clamp(30px,4vw,60px)}
 .f-mark svg{width:100%;height:auto}
 
 /* ---------- RESPONSIVE ---------- */
@@ -632,29 +652,33 @@ form.lead-form{display:grid;gap:26px;align-content:start}
   .s-chapter{top:auto;bottom:0;transform:none}
   .s-chapter h2{font-size:clamp(36px,10vw,54px);margin-bottom:12px}
   .s-chapter p{font-size:14px}
-  .s-counter{display:none}
-  .s-index{bottom:22px}
+  .s-index{bottom:12px}
   .o-meta{display:none}
   .o-copy{bottom:calc(var(--pad) + 10px)}
+  .o-sub{font-size:15px;margin-top:16px}
+  .o-cta{margin-top:18px;gap:18px}
   .sv-info{width:auto;right:var(--pad);bottom:calc(var(--pad) + 40px)}
   .sv-info p{font-size:14px}
-  .sv-stat{top:calc(var(--pad) + 64px)}
-  .sv-stat b{font-size:44px}
+  .sv-stat{top:calc(var(--pad) + 64px);left:var(--pad);text-align:left;max-width:none}
   .sv-head{display:none}
   .sv-glyph{top:42%}
-  .sv-pager{bottom:22px}
-  .m-step{width:auto;left:var(--pad)!important;right:var(--pad);top:auto;bottom:calc(var(--pad) + 30px)}
-  .m-step::before{display:none}
-  .m-step,.m-step.on{opacity:0}
-  .m-step.on.cur{opacity:1}
-  .m-big{display:none}
-  .m-line{top:52%}
+  .sv-pager{left:var(--pad);right:var(--pad);bottom:6px;justify-content:space-between}
+  .sv-pager button{padding:10px 2px;font-size:10px}
+  .sv-info{bottom:calc(var(--pad) + 44px)}
+  /* móvil: Método deja de estar fijado y se lee como una cronología vertical con las cuatro etapas */
+  #metodo{height:auto!important}
+  #metodo .pin{position:relative;height:auto;overflow:visible;padding:calc(var(--pad) + 80px) var(--pad) 70px}
+  .m-head{position:static;margin-bottom:40px}
+  .m-big,.m-line{display:none}
+  .m-step{position:relative;left:auto!important;width:auto;top:auto;transform:none;opacity:1;padding:0 0 30px 26px;border-left:1px solid rgba(11,11,13,.2)}
+  .m-step:last-child{border-left-color:transparent}
+  .m-step::before{left:-5px;top:2px}
+  .m-step .mono{margin:0 0 8px}
   .mf-grid{grid-template-columns:1fr 1fr}
   .f-top{grid-template-columns:1fr 1fr}
   .f-logo{grid-column:1/-1}
-  .rail{display:none}
   /* v2 · móvil: sticky más cortos (el pulgar va más rápido que la rueda) */
-  #origen{height:440vh} #sistema{height:520vh} #servicios{height:560vh} #metodo{height:340vh} #cierre{height:260vh}
+  #origen{height:320vh} #sistema{height:400vh} #servicios{height:400vh} #cierre{height:170vh}
   .pain-grid{grid-template-columns:1fr}
   .pain-card{min-height:0;gap:36px}
   .calc,.contact{grid-template-columns:1fr}
@@ -671,12 +695,13 @@ form.lead-form{display:grid;gap:26px;align-content:start}
   .sv-word{top:39%}
   .sv-glyph{top:35%}
   .sv-stat{top:calc(var(--pad) + 54px)}
-  .sv-stat b{font-size:34px}
 }
 @media (prefers-reduced-motion:reduce){
-  body::after,.marquee-track,.spin,.breathe,.ripple,.m-line .runner,.ld-enter em::after{animation:none}
-  .redact::after{transition:opacity .4s}
-  .redact.open::after{transform:none;opacity:0}
+  html{scroll-behavior:auto}
+  body::after,.spin,.breathe,.ripple,.m-line .runner,.scroll-hint em::after{animation:none}
+  .redact::after{transition:none;transform:scaleX(1)}
+  .mf-text .dotw{transition:none;transform:scale(1)}
+  .loader{display:none}
 }
 </style>
 </head>
@@ -689,14 +714,10 @@ form.lead-form{display:grid;gap:26px;align-content:start}
     <svg class="ld-ring" viewBox="-50 -50 100 100" aria-hidden="true"><circle class="trk" r="49"/><circle class="bar" r="49" pathLength="1" id="ld-bar"/></svg>
     <div class="ld-dot"></div>
   </div>
-  <div class="ld-num mono"><b id="ld-n">000</b>Encendiendo el núcleo</div>
-  <button class="ld-enter mono" id="ld-enter" tabindex="-1">Desliza para entrar <em></em></button>
+  <button type="button" class="ld-skip mono" id="ld-skip">Omitir introducción</button>
 </div>
 <script src="js/boot.js"></script>
 
-<div class="cursor" aria-hidden="true"></div>
-<div class="cursor-ring" aria-hidden="true"><span>Ver</span></div>
-<div class="rail" aria-hidden="true"><b></b></div>
 
 <!-- NAV -->
 <header class="nav" id="nav">
@@ -718,8 +739,8 @@ form.lead-form{display:grid;gap:26px;align-content:start}
     <a href="#servicios" data-sec="servicios">Servicios</a>
     <a href="#metodo" data-sec="metodo">Método</a>
   </nav>
-  <a href="#contacto" class="pill cta" data-cursor="Hola"><i></i>Hablemos</a>
-  <a href="#contacto" class="pill menu-btn"><i></i>Hablemos</a>
+  <a href="#contacto" class="pill cta"><i></i>Pedir diagnóstico</a>
+  <a href="#contacto" class="pill menu-btn"><i></i>Diagnóstico</a>
 </header>
 
 <main>
@@ -727,23 +748,27 @@ form.lead-form{display:grid;gap:26px;align-content:start}
 <!-- 01 ORIGEN · el punto dibuja la O y la marca -->
 <section class="scrub" id="origen" data-nav="dark">
   <div class="pin">
-    <canvas class="scene" id="c1"></canvas>
+    <canvas class="scene" id="c1" aria-hidden="true"></canvas>
     <div class="o-top mono" data-a="0" data-b=".1" data-fade="out">
-      <span>Ezyron — Valladolid</span><span>N 41°39′ · W 4°43′</span>
+      <span>Ezyron</span><span>Valladolid, España</span>
     </div>
     <div class="o-copy">
-      <h1 class="h-hero" data-a="0" data-b=".12" data-fade="out">Todo empieza<br>en un <span class="serif">punto.</span></h1>
-      <div class="o-meta mono" data-a="0" data-b=".12" data-fade="out">
-        <span>Sistemas · Automatización · IA</span>
+      <div class="o-lead" data-a="0" data-b=".14" data-fade="out">
+        <h1 class="h-hero">Todo empieza<br>en un <span class="serif">punto.</span></h1>
+        <p class="o-sub">Diseñamos webs y conectamos las herramientas de tu empresa. Diseño web, software y automatización para empresas de Valladolid.</p>
+        <div class="o-cta"><a class="btn red" href="#contacto"><i></i>Pedir diagnóstico</a><a class="o-link" href="#servicios">Ver servicios</a></div>
+      </div>
+      <div class="o-meta mono" data-a="0" data-b=".14" data-fade="out">
+        <span>Diseño web · Software · Automatización · IA</span>
         <span class="scroll-hint">Desliza <em></em></span>
       </div>
     </div>
     <div class="o-tag" data-a=".6" data-b=".8">
       <span class="mono">Estudio de tecnología · Valladolid</span>
-      <p>Diseñamos los sistemas que hacen que tu empresa <span class="serif">funcione sola</span>: conectados, automáticos, claros.</p>
+      <p>Webs a medida y sistemas que conectan tus herramientas, para que el trabajo repetitivo <span class="serif">salga solo.</span></p>
     </div>
     <div class="o-tag" data-a=".86" data-b="1" style="top:auto;bottom:calc(var(--pad) + 10px)">
-      <span class="mono" style="margin:0">El punto es el núcleo. Todo lo demás, conexiones.</span>
+      <span class="mono" style="margin:0">Primero, la web: así la diseñamos ↓</span>
     </div>
   </div>
 </section>
@@ -752,7 +777,7 @@ form.lead-form{display:grid;gap:26px;align-content:start}
 <section class="scrub" id="webs" data-nav="dark">
   <div class="pin" id="lp-pin">
     <div class="lp-glow" id="lp-glow"></div>
-    <div class="lp-top mono lp-txt"><span>02 — <b>Diseño web</b></span><span class="lp-tr">Lo que mejor hacemos</span></div>
+    <div class="lp-top mono lp-txt"><span>02 — <b>Diseño web</b></span><span class="lp-tr">Concepto de demostración · marca ficticia</span></div>
     <div class="lp-stage">
       <div class="lp" id="lp">
         <div class="lp-base">
@@ -770,10 +795,10 @@ form.lead-form{display:grid;gap:26px;align-content:start}
             <div class="lp-view" id="lp-view" aria-hidden="true">
               <div class="ms" id="ms">
                 <div class="ms-nav"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M 144 256 L 27.598 256 L 144 139.598 Z M 256 207.5 L 200 256 L 200 56 L 0 56 L 48 0 L 256 0 Z M 0 204.402 L 0 112 L 92.402 112 Z"/></svg><span class="ms-burger"><i></i><i></i></span><span class="ms-pill">Reserva una cita</span></div>
-                <div class="ms-hero"><h3>Estudio de arquitectura<br>a medida</h3><p>El espacio que mereces nunca se ha construido antes.</p></div>
+                <div class="ms-hero"><p class="ms-h">Estudio de arquitectura<br>a medida</p><p>El espacio que mereces nunca se ha construido antes.</p></div>
                 <div class="ms-mq">
                   <svg class="ms-mask t" viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0 0H1440V50C1440 50 1200 100 720 100C240 100 0 50 0 50V0Z"/></svg>
-                  <div class="ms-track" id="ms-track"><div class="ms-slide"><img src="img/muestra/espacio-1.webp" alt="" width="480" height="723" loading="lazy" decoding="async" draggable="false"></div><div class="ms-slide"><img src="img/muestra/espacio-2.webp" alt="" width="480" height="723" loading="lazy" decoding="async" draggable="false"></div><div class="ms-slide"><img src="img/muestra/espacio-3.webp" alt="" width="480" height="723" loading="lazy" decoding="async" draggable="false"></div><div class="ms-slide"><img src="img/muestra/espacio-4.webp" alt="" width="480" height="723" loading="lazy" decoding="async" draggable="false"></div><div class="ms-slide"><img src="img/muestra/espacio-5.webp" alt="" width="480" height="723" loading="lazy" decoding="async" draggable="false"></div><div class="ms-slide"><img src="img/muestra/espacio-6.webp" alt="" width="480" height="723" loading="lazy" decoding="async" draggable="false"></div><div class="ms-slide"><img src="img/muestra/espacio-1.webp" alt="" width="480" height="723" loading="lazy" decoding="async" draggable="false"></div><div class="ms-slide"><img src="img/muestra/espacio-2.webp" alt="" width="480" height="723" loading="lazy" decoding="async" draggable="false"></div><div class="ms-slide"><img src="img/muestra/espacio-3.webp" alt="" width="480" height="723" loading="lazy" decoding="async" draggable="false"></div><div class="ms-slide"><img src="img/muestra/espacio-4.webp" alt="" width="480" height="723" loading="lazy" decoding="async" draggable="false"></div><div class="ms-slide"><img src="img/muestra/espacio-5.webp" alt="" width="480" height="723" loading="lazy" decoding="async" draggable="false"></div><div class="ms-slide"><img src="img/muestra/espacio-6.webp" alt="" width="480" height="723" loading="lazy" decoding="async" draggable="false"></div></div>
+                  <div class="ms-track" id="ms-track"><div class="ms-slide"><img src="img/muestra/espacio-1.webp" alt="" width="480" height="723" loading="eager" decoding="async" draggable="false"></div><div class="ms-slide"><img src="img/muestra/espacio-2.webp" alt="" width="480" height="723" loading="eager" decoding="async" draggable="false"></div><div class="ms-slide"><img src="img/muestra/espacio-3.webp" alt="" width="480" height="723" loading="eager" decoding="async" draggable="false"></div><div class="ms-slide"><img src="img/muestra/espacio-4.webp" alt="" width="480" height="723" loading="eager" decoding="async" draggable="false"></div><div class="ms-slide"><img src="img/muestra/espacio-5.webp" alt="" width="480" height="723" loading="eager" decoding="async" draggable="false"></div><div class="ms-slide"><img src="img/muestra/espacio-6.webp" alt="" width="480" height="723" loading="eager" decoding="async" draggable="false"></div><div class="ms-slide"><img src="img/muestra/espacio-1.webp" alt="" width="480" height="723" loading="eager" decoding="async" draggable="false"></div><div class="ms-slide"><img src="img/muestra/espacio-2.webp" alt="" width="480" height="723" loading="eager" decoding="async" draggable="false"></div><div class="ms-slide"><img src="img/muestra/espacio-3.webp" alt="" width="480" height="723" loading="eager" decoding="async" draggable="false"></div><div class="ms-slide"><img src="img/muestra/espacio-4.webp" alt="" width="480" height="723" loading="eager" decoding="async" draggable="false"></div><div class="ms-slide"><img src="img/muestra/espacio-5.webp" alt="" width="480" height="723" loading="eager" decoding="async" draggable="false"></div><div class="ms-slide"><img src="img/muestra/espacio-6.webp" alt="" width="480" height="723" loading="eager" decoding="async" draggable="false"></div></div>
                   <svg class="ms-mask b" viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0 100H1440V50C1440 50 1200 0 720 0C240 0 0 50 0 50V100Z"/></svg>
                 </div>
                 <div class="ms-bottom"><p>Diseñamos viviendas y locales desde una hoja en blanco. Sin plantillas, sin planos repetidos, sin atajos. Atención personalizada de principio a fin.</p><div class="ms-ctas"><span class="ms-link ms-go">Reserva una cita</span><span class="ms-link">Ver proyectos</span></div></div>
@@ -787,65 +812,64 @@ form.lead-form{display:grid;gap:26px;align-content:start}
       </div>
     </div>
     <div class="lp-copy lp-txt">
-      <span class="kick mono">Lo que mejor hacemos</span>
-      <h2>Creamos webs que <span class="serif">se recuerdan.</span></h2>
-      <p>Diseño y desarrollo web a medida en Valladolid: rápidas, con movimiento y listas para salir en Google.</p>
+      <span class="kick mono">Diseño web</span>
+      <h2>Webs a medida, <span class="serif">de la idea a la publicación.</span></h2>
+      <p>Identidad visual, diseño responsive, desarrollo, SEO técnico y mantenimiento. Desde Valladolid.</p>
     </div>
-    <div class="lp-hint mono lp-txt"><span>Diseño · Desarrollo · SEO</span><span>Clientes satisfechos · Atención personalizada</span></div>
+    <div class="lp-hint mono lp-txt"><span>Diseño · Desarrollo · SEO técnico</span><span>La muestra es un concepto, no un cliente</span></div>
     <div class="lp-dot" id="lp-dot"></div>
   </div>
 </section>
 
 <!-- DOLOR · tres frases que oímos (orden B2B: dolor → producto → cálculo → proceso → petición) -->
 <section class="pain" id="dolor" data-nav="light">
-  <span class="kick mono" data-scramble>Lo que nos cuentan</span>
-  <h2>Tres frases que oímos <span class="serif">cada semana.</span></h2>
+  <span class="kick mono" data-scramble>Situaciones habituales en empresas</span>
+  <h2>¿Te suena <span class="serif">alguna?</span></h2>
   <div class="pain-grid">
-    <article class="pain-card"><span class="n">01 — Datos</span><q>Metemos los mismos datos <span class="redact">tres veces</span>, en <span class="redact">tres herramientas</span> distintas.</q><span class="src">Frase habitual</span></article>
-    <article class="pain-card"><span class="n">02 — Versiones</span><q>Nadie sabe cuál es la <span class="redact">versión buena</span> del <span class="redact">Excel</span>.</q><span class="src">Frase habitual</span></article>
-    <article class="pain-card"><span class="n">03 — Tiempo</span><q>Los lunes se nos va <span class="redact" data-seal data-cursor="Destapar">media mañana</span> haciendo <span class="redact">informes</span>.</q><span class="src">Frase habitual</span></article>
+    <article class="pain-card"><span class="n">01 — Datos</span><q>Metemos los mismos datos <span class="redact">tres veces</span>, en <span class="redact">tres herramientas</span> distintas.</q></article>
+    <article class="pain-card"><span class="n">02 — Versiones</span><q>Nadie sabe cuál es la <span class="redact">versión buena</span> del <span class="redact">Excel</span>.</q></article>
+    <article class="pain-card"><span class="n">03 — Tiempo</span><q>Los lunes se nos va <span class="redact">media mañana</span> haciendo <span class="redact">informes</span>.</q></article>
   </div>
   <div class="pain-foot">
-    <p>Si te suena alguna, ya tenemos <span class="serif">el punto</span> de partida.</p>
-    <span class="mono">Desliza: así lo resolvemos ↓</span>
+    <p>¿Dónde pierdes más tiempo: pedidos, hojas de cálculo <span class="serif">o informes?</span></p>
+    <span class="mono">Así lo resolvemos ↓</span>
   </div>
 </section>
 
 <!-- 02 SISTEMA · el punto como hub -->
 <section class="scrub" id="sistema" data-nav="dark">
   <div class="pin">
-    <canvas class="scene" id="c2"></canvas>
+    <canvas class="scene" id="c2" aria-hidden="true"></canvas>
     <div class="s-card">
-      <div class="s-chapter" data-a=".06" data-b=".3">
+      <div class="s-chapter" data-a="0" data-b=".34" data-w=".03" data-fade="out">
         <span class="mono">01 — Conecta</span>
         <h2>Todo habla<br>con <span class="serif">todo.</span></h2>
-        <p>CRM, ERP, web, correo, pagos. Unimos tus herramientas alrededor de un núcleo único para que los datos viajen solos.</p>
+        <p>Correo, CRM, ERP, web y pagos comparten los mismos datos: se escriben una vez y llegan a cada herramienta.</p>
       </div>
-      <div class="s-chapter" data-a=".34" data-b=".58">
+      <div class="s-chapter" data-a=".34" data-b=".64" data-w=".03">
         <span class="mono">02 — Automatiza</span>
         <h2>Lo repetitivo<br><span class="serif">gira solo.</span></h2>
-        <p>Cada proceso se convierte en un circuito: entra un dato, sale un resultado. Sin copiar, sin pegar, sin esperar.</p>
+        <p>Ejemplo: llega un pedido por correo, se extraen los datos, se validan, se registran en el ERP y el cliente recibe el aviso. Si algo no cuadra, lo revisa una persona.</p>
       </div>
-      <div class="s-chapter" data-a=".62" data-b=".86">
+      <div class="s-chapter" data-a=".64" data-b=".9" data-w=".03">
         <span class="mono">03 — Escala</span>
         <h2>Un punto,<br><span class="serif">mil procesos.</span></h2>
-        <p>Lo que funciona para uno se replica para todos. Sistemas que crecen contigo sin crecer en complejidad.</p>
+        <p>El mismo flujo sirve para diez pedidos o para mil, con registro de cada paso y una alerta si algo falla.</p>
       </div>
     </div>
-    <div class="s-index mono"><span data-i="0"><i></i>Conecta</span><span data-i="1"><i></i>Automatiza</span><span data-i="2"><i></i>Escala</span></div>
-    <div class="s-counter mono"><b id="s-num">0001</b>Procesos · simulación</div>
+    <nav class="s-index mono" aria-label="Etapas del sistema"><button type="button" data-i="0"><i></i>Conecta</button><button type="button" data-i="1"><i></i>Automatiza</button><button type="button" data-i="2"><i></i>Escala</button></nav>
   </div>
 </section>
 
 <!-- 03 SERVICIOS · carrusel de color -->
 <section class="scrub" id="servicios" data-nav="dynamic">
   <div class="pin" id="sv-pin">
-    <div class="sv-head mono"><i></i>Servicios</div>
+    <h2 class="sv-head mono"><i></i>Servicios</h2>
 
-    <div class="sv-word" data-i="0">AUTOMATIZA</div>
-    <div class="sv-word" data-i="1">SISTEMAS</div>
-    <div class="sv-word" data-i="2">INTELIGENCIA</div>
-    <div class="sv-word" data-i="3">EXPERIENCIA</div>
+    <div class="sv-word" data-i="0" aria-hidden="true">AUTOMATIZA</div>
+    <div class="sv-word" data-i="1" aria-hidden="true">SISTEMAS</div>
+    <div class="sv-word" data-i="2" aria-hidden="true">INTELIGENCIA</div>
+    <div class="sv-word" data-i="3" aria-hidden="true">EXPERIENCIA</div>
 
     <!-- glyph 1 · engranaje -->
     <div class="sv-glyph" data-i="0">
@@ -904,30 +928,30 @@ form.lead-form{display:grid;gap:26px;align-content:start}
       </svg>
     </div>
 
-    <div class="sv-stat" data-i="0"><b>24/7</b><span>Procesos sin pausa</span></div>
-    <div class="sv-stat" data-i="1"><b>1</b><span>Núcleo para todo</span></div>
-    <div class="sv-stat" data-i="2"><b>IA</b><span>Sobre tus datos reales</span></div>
-    <div class="sv-stat" data-i="3"><b>0</b><span>Fricción para tu cliente</span></div>
+    <div class="sv-stat mono" data-i="0">Flujos programados y monitorizados</div>
+    <div class="sv-stat mono" data-i="1">Pedidos, permisos e incidencias en un solo panel</div>
+    <div class="sv-stat mono" data-i="2">Sobre tus documentos · con revisión humana</div>
+    <div class="sv-stat mono" data-i="3">Navegación clara · una acción principal</div>
 
-    <div class="sv-info" data-i="0"><span class="mono">01 / 04 — Automatización de procesos</span><h3>Flujos que trabajan mientras duermes.</h3><p>Detectamos las tareas que repites cada día y las convertimos en procesos automáticos, medibles y a prueba de errores.</p><div class="sv-tags"><span>Workflows</span><span>Integraciones</span><span>Alertas</span></div></div>
-    <div class="sv-info" data-i="1"><span class="mono">02 / 04 — Sistemas a medida</span><h3>Software con la forma de tu empresa.</h3><p>Paneles, herramientas internas y plataformas construidas alrededor de cómo trabajas, no al revés.</p><div class="sv-tags"><span>Plataformas</span><span>Dashboards</span><span>APIs</span></div></div>
-    <div class="sv-info" data-i="2"><span class="mono">03 / 04 — IA para empresas</span><h3>Inteligencia donde aporta, no donde decora.</h3><p>Agentes, asistentes y modelos conectados a tus datos reales para responder, clasificar y decidir.</p><div class="sv-tags"><span>Agentes</span><span>RAG</span><span>Asistentes</span></div></div>
-    <div class="sv-info" data-i="3"><span class="mono">04 / 04 — Diseño web</span><h3>Interfaces que se sienten inevitables.</h3><p>Webs y productos digitales con movimiento, claridad y una sola idea: que tu cliente llegue al punto.</p><div class="sv-tags"><span>Web</span><span>Producto</span><span>Motion</span></div></div>
+    <div class="sv-info" data-i="0"><span class="mono">01 / 04 — Automatización de procesos</span><h3>Pedidos, facturas e informes, automáticos.</h3><p>Validación de datos, alertas ante incidencias y registro de cada paso. Tú decides qué se automatiza y qué revisa una persona.</p><p class="sv-tags mono">Flujos · integraciones · alertas</p></div>
+    <div class="sv-info" data-i="1"><span class="mono">02 / 04 — Sistemas a medida</span><h3>Software con la forma de tu empresa.</h3><p>Gestiona pedidos, permisos o incidencias desde un único panel, construido alrededor de cómo trabajas.</p><p class="sv-tags mono">Paneles · herramientas internas · APIs</p></div>
+    <div class="sv-info" data-i="2"><span class="mono">03 / 04 — IA para empresas</span><h3>Asistentes que trabajan con tus documentos.</h3><p>Consultan tus documentos, clasifican solicitudes y preparan respuestas con su fuente, con revisión humana cuando corresponde.</p><p class="sv-tags mono">Documentos · clasificación · respuestas</p></div>
+    <div class="sv-info" data-i="3"><span class="mono">04 / 04 — Diseño web</span><h3>Webs claras, con una acción principal.</h3><p>Diseño responsive con navegación clara: prototipo, desarrollo, pruebas en móvil, publicación y el soporte que acordemos.</p><p class="sv-tags mono">Prototipo · desarrollo · publicación · soporte</p></div>
 
-    <span class="sv-note mono">Cifras ilustrativas</span>
-    <div class="sv-pager"><span class="mono" id="sv-num">01</span><i></i><i></i><i></i><i></i></div>
+    <nav class="sv-pager mono" aria-label="Los cuatro servicios"><button type="button" data-i="0"><i></i>Automatización</button><button type="button" data-i="1"><i></i>Sistemas</button><button type="button" data-i="2"><i></i>IA</button><button type="button" data-i="3"><i></i>Web</button></nav>
   </div>
 </section>
 
 <!-- MANIFIESTO -->
 <section class="manifesto" id="manifiesto" data-nav="light">
   <span class="mono" data-scramble>Manifiesto</span>
-  <p class="mf-text" id="mf">Creemos que la tecnología buena se nota poco. Que un buen sistema es un <span class="serif">punto</span> <span class="dotw"></span> del que salen mil conexiones. Que la complejidad es trabajo nuestro y la <span class="serif">calma</span>, el resultado tuyo.</p>
+  <p class="mf-text" id="mf">La tecnología buena <span class="serif">se nota poco.</span> <span class="dotw"></span></p>
+  <p class="mf-sub">Por eso documentamos lo que construimos, la web y sus contenidos son tuyos, revisamos los fallos y damos soporte según lo acordado en el contrato.</p>
   <div class="mf-grid">
-    <div><b>01<sup>●</sup></b><span>Un núcleo. Todos tus datos en un sitio que entiende el resto.</span></div>
-    <div><b>02<sup>●</sup></b><span>Automático por defecto. Si se repite, se programa.</span></div>
-    <div><b>03<sup>●</sup></b><span>Claro siempre. Lo que construimos, lo entiendes.</span></div>
-    <div><b>04<sup>●</sup></b><span>Vivo. Medimos, ajustamos y cuidamos después de lanzar.</span></div>
+    <div><b>01<sup>●</sup></b><span>Automatizar cuando compensa: si una tarea se repite y el ahorro lo justifica.</span></div>
+    <div><b>02<sup>●</sup></b><span>Integrar sin duplicar datos: cada dato se escribe una vez.</span></div>
+    <div><b>03<sup>●</sup></b><span>Documentación incluida: sabes qué hay y cómo funciona.</span></div>
+    <div><b>04<sup>●</sup></b><span>Mantenimiento con acuerdo: revisamos, medimos y corregimos según contrato.</span></div>
   </div>
 </section>
 
@@ -937,53 +961,51 @@ form.lead-form{display:grid;gap:26px;align-content:start}
     <span class="kick mono" data-scramble>Calcúlalo tú</span>
     <h2>¿Cuánto tiempo se va en <span class="serif">copiar y pegar?</span></h2>
     <p class="lead">Tres datos de tu empresa. Sin registro, sin trucos: el número sale de tus propias respuestas.</p>
-    <div class="field"><label for="r-team"><span>Personas en el equipo</span><output id="o-team">5</output></label><input type="range" id="r-team" min="1" max="50" step="1" value="5"></div>
-    <div class="field"><label for="r-hours"><span>Horas por persona y semana en tareas repetitivas</span><output id="o-hours">6 h</output></label><input type="range" id="r-hours" min="1" max="20" step="1" value="6"></div>
-    <div class="field"><label for="r-share"><span>Parte que se podría automatizar</span><output id="o-share">40 %</output></label><input type="range" id="r-share" min="10" max="80" step="5" value="40"></div>
+    <div class="field"><div class="fl"><label for="r-team">Personas en el equipo</label><span class="num"><input type="number" id="n-team" min="1" max="50" step="1" value="5" inputmode="numeric" aria-label="Personas en el equipo (número)"></span></div><input type="range" id="r-team" min="1" max="50" step="1" value="5" aria-describedby="l-team"><span class="lim mono" id="l-team"><span>1</span><span>50</span></span></div>
+    <div class="field"><div class="fl"><label for="r-hours">Horas por persona y semana en tareas repetitivas</label><span class="num"><input type="number" id="n-hours" min="0" max="20" step="1" value="6" inputmode="numeric" aria-label="Horas por persona y semana (número)"><em>h</em></span></div><input type="range" id="r-hours" min="0" max="20" step="1" value="6" aria-describedby="l-hours"><span class="lim mono" id="l-hours"><span>0 h</span><span>20 h</span></span></div>
+    <div class="field"><div class="fl"><label for="r-share">Parte que se podría automatizar</label><span class="num"><input type="number" id="n-share" min="0" max="80" step="5" value="40" inputmode="numeric" aria-label="Porcentaje automatizable (número)"><em>%</em></span></div><input type="range" id="r-share" min="0" max="80" step="5" value="40" aria-describedby="l-share"><span class="lim mono" id="l-share"><span>0 %</span><span>80 %</span></span></div>
   </div>
   <div class="result" aria-live="polite">
-    <span class="mono">Horas que recuperas</span>
+    <span class="mono">Horas automatizables (estimación)</span>
     <div class="big"><span id="res-week">12</span><small>h / semana</small></div>
     <div class="row">
-      <div><b id="res-year">552 h</b><span>Al año (46 semanas)</span></div>
-      <div><b id="res-months">3,5</b><span>Meses de jornada completa</span></div>
+      <div><b id="res-year">552 h</b><span>Horas del equipo al año (46 semanas)</span></div>
+      <div><b id="res-months">3,5</b><span>Meses-persona (160 h cada uno)</span></div>
     </div>
-    <span class="note">Estimación orientativa con tus datos · no es una promesa</span>
-    <a class="btn light" href="#contacto" data-cursor="Vamos"><i></i>Quiero recuperar esas horas</a>
+    <p class="calc-f">Personas × horas por semana × parte automatizable. Un año son 46 semanas laborables y un mes-persona, 160 h. Es una estimación orientativa, no una promesa: el ahorro real depende de cada proceso.</p>
+    <a class="btn light" href="#contacto" id="calc-cta"><i></i>Evaluar este ahorro</a>
   </div>
 </section>
 
 <!-- MÉTODO -->
 <section class="scrub" id="metodo" data-nav="light">
   <div class="pin">
-    <h2 class="m-title">Cuatro pasos.<br><span class="serif">Un mismo punto.</span></h2>
+    <div class="m-head"><h2 class="m-title">Cuatro pasos.<br><span class="serif">Plazos claros.</span></h2><p class="m-note mono">Duraciones orientativas · el plazo exacto se fija tras el diagnóstico</p></div>
     <div class="m-big" id="m-big">01</div>
     <div class="m-line"><div class="fill"></div><div class="runner"></div></div>
-    <div class="m-step" style="left:var(--pad)"><span class="mono">Semana 1</span><h4>Escuchar</h4><p>Mapeamos procesos, personas y herramientas. Encontramos el punto de fricción.</p></div>
-    <div class="m-step" style="left:calc(var(--pad) + (100vw - var(--pad)*2)*.27)"><span class="mono">Semana 2–3</span><h4>Diseñar</h4><p>Dibujamos el sistema: qué se conecta, qué se automatiza, qué ve cada persona.</p></div>
-    <div class="m-step" style="left:calc(var(--pad) + (100vw - var(--pad)*2)*.53)"><span class="mono">Semana 4–8</span><h4>Construir</h4><p>Entregas cortas, en producción desde el primer sprint. Sin cajas negras.</p></div>
-    <div class="m-step" style="left:calc(var(--pad) + (100vw - var(--pad)*2)*.79)"><span class="mono">Siempre</span><h4>Cuidar</h4><p>Monitorizamos, medimos y mejoramos. El sistema sigue latiendo.</p></div>
+    <div class="m-step" style="left:var(--pad)"><span class="mono">Duración · 1 semana</span><h3>Escuchar</h3><p>Diagnóstico: hablamos con tu equipo y hacemos el mapa de procesos y herramientas.</p></div>
+    <div class="m-step" style="left:calc(var(--pad) + (100vw - var(--pad)*2)*.27)"><span class="mono">Duración · 2–3 semanas</span><h3>Diseñar</h3><p>Prototipo, alcance y presupuesto por escrito antes de construir.</p></div>
+    <div class="m-step" style="left:calc(var(--pad) + (100vw - var(--pad)*2)*.53)"><span class="mono">Duración · 4–8 semanas</span><h3>Construir</h3><p>Desarrollo por entregas cortas, con pruebas y revisiones contigo.</p></div>
+    <div class="m-step" style="left:calc(var(--pad) + (100vw - var(--pad)*2)*.79)"><span class="mono">Después · según contrato</span><h3>Cuidar</h3><p>Entrega, documentación y el soporte o mantenimiento que acordemos.</p></div>
   </div>
 </section>
 
 <div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <span>Conecta <i></i> Automatiza <i></i> <span class="serif">Escala</span> <i></i> Un punto, mil procesos <i></i></span>
-    <span>Conecta <i></i> Automatiza <i></i> <span class="serif">Escala</span> <i></i> Un punto, mil procesos <i></i></span>
-  </div>
+  <span>Conecta <i></i> Automatiza <i></i> <span class="serif">Escala</span></span>
 </div>
 
 <!-- CIERRE -->
 <section class="scrub" id="cierre" data-nav="dynamic">
   <div class="pin">
     <div class="c-dot" id="c-dot"></div>
-    <div class="c-intro mono" data-a="0" data-b=".18" data-fade="out">¿Y tu punto de partida?</div>
+    <div class="c-intro mono" data-a="0" data-b=".18" data-fade="out">¿Hablamos?</div>
     <div class="c-copy" data-a=".45" data-b="1" data-fade="in">
       <span class="mono c-pre">Hablemos</span>
       <h2>Empecemos<br>por un <span class="serif">punto.</span></h2>
+      <p class="c-line">Cuéntanos qué necesitas: una web, un sistema o una automatización.</p>
       <div class="row">
-        <a class="btn dark" href="#contacto" data-cursor="Vamos"><i></i>Cuéntanos qué se repite</a>
-        <a class="btn ghost" href="#contacto" data-cursor="Vamos">Pedir diagnóstico ↓</a>
+        <a class="btn dark" href="#contacto"><i></i>Pedir diagnóstico</a>
+        <a class="btn ghost" href="mailto:info.ezyron@gmail.com">Escribir por correo</a>
       </div>
     </div>
   </div>
@@ -994,19 +1016,28 @@ form.lead-form{display:grid;gap:26px;align-content:start}
   <div class="side">
     <div>
       <span class="kick mono" data-scramble>Diagnóstico</span>
-      <h2>Cuéntanos qué se <span class="serif">repite.</span></h2>
+      <h2>Cuéntanos qué <span class="serif">necesitas.</span></h2>
     </div>
-    <p>Con una frase nos basta. Te respondemos con un primer mapa: qué conectar, qué automatizar y por dónde empezar.</p>
+    <p>Una web, un sistema o una automatización. Con unas líneas nos basta: te respondemos con un primer mapa y por dónde empezar.</p>
   </div>
   <form class="lead-form" id="lead-form" novalidate>
-    <label class="lf"><span>Tu nombre</span><input name="nombre" required placeholder="Ana García" autocomplete="name"></label>
-    <label class="lf"><span>Email</span><input name="email" type="email" required placeholder="ana@empresa.com" autocomplete="email"></label>
-    <label class="lf"><span>¿Qué tarea se repite cada semana?</span><textarea name="tarea" rows="3" required placeholder="Cada lunes pasamos los pedidos del correo al ERP a mano…"></textarea></label>
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <fieldset class="lf-kind"><legend>¿Qué necesitas?</legend>
+      <label><input type="radio" name="servicio" value="Web" checked><span>Web</span></label>
+      <label><input type="radio" name="servicio" value="Automatización"><span>Automatización</span></label>
+      <label><input type="radio" name="servicio" value="Software"><span>Software</span></label>
+      <label><input type="radio" name="servicio" value="IA"><span>IA</span></label>
+      <label><input type="radio" name="servicio" value="Otro"><span>Otro</span></label>
+    </fieldset>
+    <div class="lf"><label for="f-nombre">Tu nombre</label><input id="f-nombre" name="nombre" required placeholder="Ana García" autocomplete="name" aria-describedby="e-nombre"><small class="lf-err" id="e-nombre"></small></div>
+    <div class="lf"><label for="f-email">Email</label><input id="f-email" name="email" type="email" required placeholder="ana@empresa.com" autocomplete="email" aria-describedby="e-email"><small class="lf-err" id="e-email"></small></div>
+    <div class="lf"><label for="f-tarea">Cuéntanos un poco más</label><textarea id="f-tarea" name="tarea" rows="3" required placeholder="Una web para mi negocio, con reservas y que se vea bien en el móvil…" aria-describedby="e-tarea"></textarea><small class="lf-err" id="e-tarea"></small></div>
     <div class="form-row">
-      <button class="btn dark" type="submit" data-cursor="Enviar"><i></i>Pedir diagnóstico</button>
-      <span class="note">Abre tu correo con el mensaje listo</span>
+      <button class="btn dark" type="submit" id="lead-btn"><i></i><span>Pedir diagnóstico</span></button>
+      <span class="note" id="lead-note">Llega directo a nuestro correo</span>
     </div>
     <p class="form-msg" id="form-msg" aria-live="polite"></p>
+    <p class="lf-priv">Usamos estos datos solo para responder a tu consulta. Responsable: Ezyron, Valladolid · <a href="mailto:info.ezyron@gmail.com">info.ezyron@gmail.com</a>.</p>
   </form>
 </section>
 
@@ -1015,15 +1046,16 @@ form.lead-form{display:grid;gap:26px;align-content:start}
   <div class="faq-side">
     <span class="kick mono" data-scramble>Preguntas</span>
     <h2>Lo que nos <span class="serif">preguntan.</span></h2>
-    <p class="mono">Automatización · Software · IA · Web<br>Valladolid → España</p>
+    <p class="mono">Antes de empezar</p>
   </div>
   <div class="faq-list">
-    <details class="fq"><summary><span class="fq-n mono">01</span><span class="fq-q">¿Qué hace Ezyron?</span><i aria-hidden="true"></i></summary><p>Somos un estudio de tecnología de Valladolid. Automatizamos procesos, desarrollamos software a medida, aplicamos inteligencia artificial a los datos de tu empresa y diseñamos páginas web que convierten.</p></details>
-    <details class="fq"><summary><span class="fq-n mono">02</span><span class="fq-q">¿Qué procesos de mi empresa se pueden automatizar?</span><i aria-hidden="true"></i></summary><p>Casi todo lo que se repite: pasar pedidos del correo al ERP, generar facturas e informes, dar de alta clientes en el CRM, enviar avisos y recordatorios o mover datos entre Excel y tus herramientas.</p></details>
-    <details class="fq"><summary><span class="fq-n mono">03</span><span class="fq-q">¿Trabajáis solo en Valladolid?</span><i aria-hidden="true"></i></summary><p>Estamos en Valladolid y trabajamos con empresas de Castilla y León y del resto de España, en persona o en remoto.</p></details>
-    <details class="fq"><summary><span class="fq-n mono">04</span><span class="fq-q">¿Cuánto tarda un proyecto?</span><i aria-hidden="true"></i></summary><p>Una semana para escuchar, dos o tres para diseñar y de cuatro a ocho para construir, con entregas en producción desde el primer sprint. Las automatizaciones pequeñas funcionan en días.</p></details>
-    <details class="fq"><summary><span class="fq-n mono">05</span><span class="fq-q">¿También hacéis páginas web?</span><i aria-hidden="true"></i></summary><p>Sí. Diseño y desarrollo web a medida, con movimiento, rápida, preparada para posicionar en Google y conectada a tus sistemas.</p></details>
-    <details class="fq"><summary><span class="fq-n mono">06</span><span class="fq-q">¿Cómo empiezo?</span><i aria-hidden="true"></i></summary><p>Cuéntanos en una frase qué tarea se repite en tu empresa. Te respondemos con un primer mapa: qué conectar, qué automatizar y por dónde empezar.</p></details>
+    <details class="fq"><summary><span class="fq-n mono">01</span><span class="fq-q">¿Cuánto cuesta?</span><i aria-hidden="true"></i></summary><p>Depende del alcance. Después del diagnóstico te enviamos una propuesta por escrito con lo que incluye, el precio y los plazos, antes de empezar nada.</p></details>
+    <details class="fq"><summary><span class="fq-n mono">02</span><span class="fq-q">¿Cuánto tarda un proyecto?</span><i aria-hidden="true"></i></summary><p>Depende del alcance, y el plazo exacto lo fijamos tras el diagnóstico. Como referencia, en un proyecto mediano: alrededor de una semana de diagnóstico, de dos a tres semanas de diseño y de cuatro a ocho de construcción. Una web sencilla o una automatización pequeña pueden estar en días o en pocas semanas.</p></details>
+    <details class="fq"><summary><span class="fq-n mono">03</span><span class="fq-q">¿Qué procesos de mi empresa se pueden automatizar?</span><i aria-hidden="true"></i></summary><p>Casi todo lo que se repite: pasar pedidos del correo al ERP, generar facturas e informes, dar de alta clientes en el CRM, enviar avisos y recordatorios o mover datos entre Excel y tus herramientas.</p></details>
+    <details class="fq"><summary><span class="fq-n mono">04</span><span class="fq-q">¿Os encargáis del dominio y el alojamiento?</span><i aria-hidden="true"></i></summary><p>Podemos encargarnos de registrar el dominio, el alojamiento y el certificado HTTPS, o trabajar con los que ya tengas. El dominio queda siempre a tu nombre.</p></details>
+    <details class="fq"><summary><span class="fq-n mono">05</span><span class="fq-q">¿De quién es la web cuando termina el proyecto?</span><i aria-hidden="true"></i></summary><p>Tuya. La web, sus contenidos, tu marca y el dominio son de tu propiedad. Si algún día dejamos de trabajar juntos, te entregamos los accesos y una copia de seguridad completa.</p></details>
+    <details class="fq"><summary><span class="fq-n mono">06</span><span class="fq-q">¿Hacéis mantenimiento?</span><i aria-hidden="true"></i></summary><p>Sí, con un contrato de mantenimiento aparte: vigilancia de la disponibilidad, copias de seguridad, actualizaciones, seguridad, corrección de errores y pequeños cambios de contenido, con un informe mensual. Lo que incluye queda por escrito.</p></details>
+    <details class="fq"><summary><span class="fq-n mono">07</span><span class="fq-q">¿Trabajáis solo en Valladolid?</span><i aria-hidden="true"></i></summary><p>Estamos en Valladolid y trabajamos con empresas de Castilla y León y del resto de España, en persona o en remoto.</p></details>
   </div>
 </section>
 
@@ -1042,11 +1074,11 @@ form.lead-form{display:grid;gap:26px;align-content:start}
         <path fill-rule="evenodd" d="M 1057 533 A 76.5 73 0 1 0 904 533 A 76.5 73 0 1 0 1057 533 Z M 1025 533 A 44.5 44 0 1 1 936 533 A 44.5 44 0 1 1 1025 533 Z"/>
       </g><circle cx="980.5" cy="533" r="16" fill="#E3232D"/></svg>
     </div>
-    <div><h5>Estudio</h5><p>Automatización de procesos, software a medida, inteligencia artificial y diseño web para empresas. Desde Valladolid para toda España.</p></div>
-    <div><h5>Explora</h5><a href="#dolor">Punto de partida</a><a href="#sistema">Sistema</a><a href="#servicios">Servicios</a><a href="#metodo">Método</a><a href="#calculo">Calculadora</a><a href="#preguntas">Preguntas</a></div>
-    <div><h5>Contacto</h5><a href="mailto:info.ezyron@gmail.com">info.ezyron@gmail.com</a><a href="https://www.instagram.com/ezyron.studios/" target="_blank" rel="noopener">Instagram · @ezyron.studios</a><a href="#contacto">Pedir diagnóstico</a></div>
+    <div><h2 class="f-h">Estudio</h2><p>Automatización de procesos, software a medida, inteligencia artificial y diseño web para empresas. Desde Valladolid para toda España.</p></div>
+    <div><h2 class="f-h">Explora</h2><a href="#webs">Diseño web</a><a href="#dolor">Punto de partida</a><a href="#sistema">Sistema</a><a href="#servicios">Servicios</a><a href="#metodo">Método</a><a href="#calculo">Calculadora</a><a href="#preguntas">Preguntas</a></div>
+    <div><h2 class="f-h">Contacto</h2><a href="mailto:info.ezyron@gmail.com">info.ezyron@gmail.com</a><a href="https://www.instagram.com/ezyron.studios/" target="_blank" rel="noopener">Instagram · @ezyron.studios</a><a href="#contacto">Pedir diagnóstico</a></div>
   </div>
-  <div class="f-bottom mono"><span>© 2026 Ezyron · Valladolid</span><span class="f-legal"><a href="politica-de-cookies.html">Política de cookies</a><a href="#cookies" data-cookie-settings>Configurar cookies</a></span><span>Sistemas · Automatización · IA</span></div>
+  <div class="f-bottom mono"><span>© 2026 Ezyron · Valladolid</span><span class="f-legal"><a href="politica-de-cookies.html">Política de cookies</a></span><span>Diseño web · Software · Automatización · IA</span></div>
 </footer>
 <script src="js/consent.js" defer></script>
 

@@ -1,0 +1,134 @@
+/*!
+ * obsidian-kit.css · Ezyron (v1, 2026-12-08)
+ * Estilos de obsidian-kit.js + 2 componentes solo CSS (botón Discover y Split Showcase).
+ * Basado en ObsidianUI (MIT) – https://github.com/Atharvsinh-codez/ObsidianUI · Copyright (c) 2026 ObsidianUI.
+ * Todos los colores salen de variables: --ok-ink (texto), --ok-paper (fondo), --ok-accent. Por defecto heredan.
+ */
+:root { --ok-ink: currentColor; --ok-paper: transparent; --ok-accent: currentColor; --ok-ease: cubic-bezier(.65, 0, .076, 1); }
+
+/* ---------- 1. Flip text ---------- */
+.ok-flip { display: inline-block; line-height: 1; perspective: 1000px; }
+.ok-flip__word { display: inline-block; white-space: nowrap; transform-style: preserve-3d; }
+.ok-flip__char {
+  position: relative; display: inline-block; transform-style: preserve-3d;
+  color: inherit; -webkit-text-fill-color: transparent; height: 1.2em; line-height: 1.2em; vertical-align: middle;
+  animation: ok-flip var(--flip-duration, 2.2s) var(--flip-delay, 0s) var(--flip-iteration, infinite) ease;
+}
+.ok-flip__char::before, .ok-flip__char::after {
+  content: attr(data-char); position: absolute; top: 50%; left: 50%; width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center; backface-visibility: hidden;
+  color: inherit; -webkit-text-fill-color: currentColor;
+  animation: ok-flip-fade var(--flip-duration, 2.2s) var(--flip-delay, 0s) var(--flip-iteration, infinite) ease;
+}
+.ok-flip__char::after { transform: translate(-50%, -50%) translateZ(.6em); }
+.ok-flip__char::before { transform: translate(-50%, -50%) rotateX(-90deg) translateZ(.6em); opacity: 0; --opacity: 1; }
+@keyframes ok-flip { 0% { transform: rotateX(0) } 25%, 100% { transform: rotateX(90deg) } }
+@keyframes ok-flip-fade { 0% { opacity: 1 } 30%, 100% { opacity: var(--opacity, 0) } }
+
+/* ---------- 2. Text reel ---------- */
+.ok-reel { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; min-width: 0; --reel-size: clamp(2rem, 6vw, 4rem); }
+.ok-reel__prefix { margin: 0; font-size: 11px; letter-spacing: .25em; text-transform: uppercase; opacity: .45; }
+.ok-reel__viewport {
+  position: relative; width: 100%; height: calc(var(--reel-size) * 2.2); overflow: hidden; text-align: center;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 70%, transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 70%, transparent 100%);
+}
+.ok-reel__track { position: absolute; inset: 0 0 auto; display: flex; flex-direction: column; font-size: var(--reel-size); line-height: 1.1; will-change: transform; }
+.ok-reel__copy { display: flex; flex-direction: column; }
+.ok-reel__copy > * { padding: 6px 0; white-space: nowrap; }
+
+/* ---------- 3. Lista con miniatura que sigue al cursor ---------- */
+.ok-hover-list { width: 100%; }
+.ok-hover-list__row {
+  display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 2rem clamp(1rem, 4vw, 4rem);
+  border-top: 1px solid color-mix(in oklab, currentColor 15%, transparent); color: inherit; text-decoration: none; cursor: pointer;
+  transition: opacity .5s ease;
+}
+.ok-hover-list__row:last-of-type { border-bottom: 1px solid color-mix(in oklab, currentColor 15%, transparent); }
+.ok-hover-list__row > :first-child { margin: 0; transition: transform .5s ease; }
+.ok-hover-list__row > :last-child { margin: 0; opacity: .6; transition: transform .5s ease; }
+.ok-hover-list__row:hover, .ok-hover-list__row:focus-visible { opacity: .5; }
+.ok-hover-list__row:hover > :first-child { transform: translateX(-15px); }
+.ok-hover-list__row:hover > :last-child { transform: translateX(15px); }
+.ok-hover-list__thumb {
+  position: fixed; top: 0; left: 0; z-index: 100; width: var(--thumb-w, 400px); height: var(--thumb-h, 250px);
+  display: flex; flex-direction: column; overflow: hidden; pointer-events: none; border-radius: 12px;
+  transform: scale(0); box-shadow: 0 25px 50px -12px rgb(0 0 0 / 30%); will-change: transform;
+}
+.ok-hover-list__thumb img { width: 100%; height: 100%; flex-shrink: 0; object-fit: cover; will-change: transform; }
+@media (hover: none), (pointer: coarse) { .ok-hover-list__thumb { display: none; } }
+
+/* ---------- 4. Cinta arrastrable ---------- */
+.ok-drag-marquee { position: relative; width: 100%; overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.ok-drag-marquee.is-dragging { cursor: grabbing; }
+.ok-drag-marquee:focus-visible { outline: 2px solid var(--ok-accent); outline-offset: 4px; }
+.ok-drag-marquee__track { display: flex; width: max-content; align-items: center; gap: var(--gap, 24px); will-change: transform; }
+.ok-drag-marquee__track > * { flex-shrink: 0; margin: 0; }
+.ok-drag-marquee__track img { display: block; pointer-events: none; }
+
+/* ---------- 5. Carrusel con parallax ---------- */
+.ok-pslider { --ps-w: 270px; --ps-h: 480px; --ps-gap: 20px; --ps-fade: 4rem; position: relative; width: 100%; overflow: hidden; outline: none; }
+.ok-pslider[data-orientation="landscape"] { --ps-w: 360px; --ps-h: 225px; }
+@media (max-width: 640px) { .ok-pslider { --ps-w: 200px; --ps-h: 356px; } .ok-pslider[data-orientation="landscape"] { --ps-w: 280px; --ps-h: 175px; } }
+.ok-pslider:focus-visible { box-shadow: inset 0 0 0 2px var(--ok-accent); }
+.ok-pslider__viewport {
+  overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--ps-fade), #000 calc(100% - var(--ps-fade)), transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 var(--ps-fade), #000 calc(100% - var(--ps-fade)), transparent);
+}
+.ok-pslider[data-moving="true"] .ok-pslider__viewport { cursor: grabbing; }
+.ok-pslider__track { display: flex; gap: var(--ps-gap); width: max-content; will-change: transform; }
+.ok-pslider__slide { margin: 0; flex: none; width: var(--ps-w); }
+.ok-pslider__frame { position: relative; width: var(--ps-w); height: var(--ps-h); overflow: hidden; border-radius: 4px; background: color-mix(in oklab, currentColor 6%, transparent); }
+.ok-pslider__frame img { position: absolute; max-width: none; pointer-events: none; will-change: transform; }
+.ok-pslider__slide figcaption {
+  margin-top: .75rem; font: 11px/1.4 var(--font-mono, ui-monospace, monospace); letter-spacing: .08em; text-transform: uppercase;
+  color: color-mix(in oklab, currentColor 72%, transparent); opacity: 0; transform: translateY(-4px); transition: opacity .3s, transform .3s;
+}
+.ok-pslider__slide:hover figcaption { opacity: 1; transform: none; }
+@media (hover: none) { .ok-pslider__slide figcaption { opacity: 1; transform: none; } }
+.ok-pslider[data-moving="true"] .ok-pslider__slide figcaption { opacity: 0; transform: translateY(-4px); }
+
+/* ---------- 6. Botón Discover (solo CSS) ----------
+   <a class="ok-discover" href="#"><span class="ok-discover__fill"></span>
+     <span class="ok-discover__icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+     <span class="ok-discover__text">Hablemos</span></a> */
+.ok-discover {
+  --d-surface: rgb(237 237 237 / 92%); --d-text: #171717; --d-fill: #171717; --d-active: #fff;
+  position: relative; display: inline-flex; align-items: center; min-height: 66px; max-width: 100%; overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 30%); border-radius: 999px; background: var(--d-surface); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  color: var(--d-text); font: 600 1rem/1.1 inherit; text-decoration: none; white-space: nowrap; cursor: pointer;
+  animation: ok-discover-in .5s cubic-bezier(.22, 1, .36, 1) both;
+}
+.ok-discover__fill { position: absolute; inset: 2px auto 2px 2px; width: 60px; border-radius: inherit; background: var(--d-fill); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 12%); transition: width .48s var(--ok-ease); }
+.ok-discover__icon { position: relative; z-index: 1; display: grid; place-items: center; flex: none; width: 64px; height: 64px; color: var(--d-active); transition: transform .48s var(--ok-ease); }
+.ok-discover__text { position: relative; z-index: 1; padding: 0 27px 0 15px; transition: color .32s ease; }
+.ok-discover:hover .ok-discover__fill, .ok-discover:focus-visible .ok-discover__fill { width: calc(100% - 4px); }
+.ok-discover:hover .ok-discover__icon, .ok-discover:focus-visible .ok-discover__icon { transform: translateX(7px); }
+.ok-discover:hover .ok-discover__text, .ok-discover:focus-visible .ok-discover__text { color: var(--d-active); }
+.ok-discover:focus-visible { outline: 2px solid var(--ok-accent); outline-offset: 4px; }
+@keyframes ok-discover-in { from { opacity: 0; transform: scale(.9) } to { opacity: 1; transform: none } }
+
+/* ---------- 7. Split Showcase (solo CSS): dos tarjetas que se apartan hacia fuera ----------
+   <div class="ok-split"><a class="ok-split__card" href="#">…</a><span class="ok-split__divider" aria-hidden="true"></span><a class="ok-split__card" href="#">…</a></div> */
+.ok-split { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; width: 100%; }
+.ok-split__card {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; min-height: 180px; padding: 2rem;
+  color: inherit; text-decoration: none; text-align: center; border-radius: 0;
+  transition: transform .45s cubic-bezier(.34, 1.4, .5, 1), border-radius .45s ease, background-color .3s ease;
+}
+.ok-split__divider { width: 0; border-left: 1px dashed color-mix(in oklab, currentColor 25%, transparent); margin: 1rem 0; }
+.ok-split__card:first-child:hover, .ok-split__card:first-child:focus-visible { transform: translateX(-12px) scale(.98); border-radius: 24px; background: color-mix(in oklab, currentColor 5%, transparent); }
+.ok-split__card:last-child:hover, .ok-split__card:last-child:focus-visible { transform: translateX(12px) scale(.98); border-radius: 24px; background: color-mix(in oklab, currentColor 5%, transparent); }
+@media (max-width: 640px) { .ok-split { grid-template-columns: 1fr; } .ok-split__divider { border-left: 0; border-top: 1px dashed color-mix(in oklab, currentColor 25%, transparent); width: auto; margin: 0 1rem; } }
+
+/* ---------- Movimiento reducido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ok-flip__char, .ok-flip__char::before, .ok-flip__char::after { animation: none; }
+  .ok-flip__char { -webkit-text-fill-color: currentColor; } .ok-flip__char::before, .ok-flip__char::after { display: none; }
+  .ok-reel__viewport { display: flex; align-items: center; -webkit-mask-image: none; mask-image: none; }
+  .ok-reel__track { position: relative; transform: none !important; }
+  .ok-reel__copy + .ok-reel__copy { display: none; }
+  .ok-drag-marquee { overflow-x: auto; } .ok-drag-marquee__track { transform: none !important; } .ok-drag-marquee [data-copy] { display: none; }
+  .ok-discover, .ok-discover__fill, .ok-discover__icon, .ok-discover__text, .ok-split__card { animation: none; transition: none; }
+}

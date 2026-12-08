@@ -1,0 +1,54 @@
+/* motion-kit.css · Ezyron · estilos que acompañan a motion-kit.js
+   Curvas de la casa: entrada = cubic-bezier(.16,1,.3,1) · cortina = cubic-bezier(.7,0,.3,1) · rebote = cubic-bezier(.34,1.56,.64,1) */
+:root { --mk-ease: cubic-bezier(.16,1,.3,1); --mk-ease-io: cubic-bezier(.7,0,.3,1); --mk-dur: 1.1s; }
+
+/* Revelado genérico: data-reveal="up|fade|scale|clip|blur" */
+.mk [data-reveal] { opacity: 0; transition: opacity var(--mk-dur) var(--mk-ease), transform var(--mk-dur) var(--mk-ease), filter var(--mk-dur) var(--mk-ease), clip-path 1.3s var(--mk-ease-io); transition-delay: var(--delay, 0ms); }
+.mk [data-reveal="up"], .mk [data-reveal=""] { transform: translate3d(0, 28px, 0); }
+.mk [data-reveal="scale"] { transform: scale(.92); }
+.mk [data-reveal="blur"] { filter: blur(12px); transform: translate3d(0, 12px, 0); }
+.mk [data-reveal="clip"] { opacity: 1; clip-path: inset(100% 0 0 0); }
+.mk [data-reveal="clip-x"] { opacity: 1; clip-path: inset(0 100% 0 0); }
+.mk [data-reveal].is-in { opacity: 1; transform: none; filter: none; clip-path: inset(0 0 0 0); }
+
+/* Texto partido: cada palabra en una máscara; la letra sube con blur */
+.mk-split .mk-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.mk-split .mk-c { display: inline-block; transform: translate3d(0, 105%, 0); opacity: 0; filter: blur(8px);
+  transition: transform 1.1s var(--mk-ease), opacity .9s var(--mk-ease), filter .9s var(--mk-ease); transition-delay: calc(var(--i) * var(--d)); }
+.mk-split.is-in .mk-c { transform: none; opacity: 1; filter: none; }
+.mk-split[data-split-style="fade"] .mk-w { overflow: visible; }
+.mk-split[data-split-style="fade"] .mk-c { transform: translate3d(0, .25em, 0); }
+
+/* Cinta infinita */
+[data-marquee] { overflow: hidden; white-space: nowrap; }
+[data-marquee] > * { display: inline-flex; will-change: transform; }
+
+/* Cursor propio */
+.mk-cursor { position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; mix-blend-mode: difference; }
+.mk-cursor::before { content: ""; position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #fff; transition: transform .35s var(--mk-ease); }
+.mk-cursor.is-link::before { transform: scale(3.2); }
+.mk-cursor.has-label { mix-blend-mode: normal; }
+.mk-cursor.has-label::before { transform: scale(8.5); background: var(--accent, #fff); }
+.mk-cursor span { position: absolute; transform: translate(-50%, -50%); font: 500 11px/1 var(--font-mono, ui-monospace, monospace); letter-spacing: .12em; text-transform: uppercase; color: var(--on-accent, #000); opacity: 0; transition: opacity .2s; }
+.mk-cursor.has-label span { opacity: 1; }
+@media (hover: hover) and (pointer: fine) { .mk-cursor ~ * [data-cursor], [data-cursor] { cursor: none; } }
+
+/* Grano de película (una capa para toda la página, sin imagen externa) */
+.mk-grain { position: fixed; inset: -50%; z-index: 9998; pointer-events: none; opacity: .07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: mk-grain 1s steps(6) infinite; }
+@keyframes mk-grain { 0%{transform:translate(0,0)} 20%{transform:translate(-3%,2%)} 40%{transform:translate(2%,-4%)} 60%{transform:translate(-4%,1%)} 80%{transform:translate(3%,3%)} 100%{transform:translate(0,0)} }
+
+/* Cristal líquido (borde en degradado enmascarado). Usar UNO por pantalla como máximo. */
+.mk-glass { position: relative; background: rgba(255,255,255,.04); backdrop-filter: blur(var(--glass-blur, 14px)) saturate(1.2); -webkit-backdrop-filter: blur(var(--glass-blur, 14px)) saturate(1.2); border-radius: var(--radius, 999px); }
+.mk-glass::before { content: ""; position: absolute; inset: 0; padding: 1px; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.45), rgba(255,255,255,.05) 40%, rgba(255,255,255,.05) 60%, rgba(255,255,255,.3));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+
+/* Barra de progreso de lectura */
+[data-progress-bar] { position: fixed; left: 0; top: 0; right: 0; height: 2px; transform-origin: 0 50%; transform: scaleX(0); z-index: 50; background: var(--accent, currentColor); }
+
+@media (prefers-reduced-motion: reduce) {
+  .mk [data-reveal], .mk-split .mk-c { transition-duration: .01ms !important; transition-delay: 0ms !important; }
+  .mk-grain { animation: none; }
+}

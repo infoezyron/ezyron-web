@@ -1,0 +1,37 @@
+/* Demo ObsidianUI en ezyron.com · solo para la propuesta */
+/* 1 · columna de palabras */
+.reel-band{background:var(--ink);color:var(--cream);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(36px,5vw,64px) var(--pad)}
+.reel-band .ok-reel{--reel-size:clamp(40px,6vw,96px)}
+.reel-band .ok-reel__prefix{color:var(--mute);opacity:1;letter-spacing:.2em}
+.reel-band .ok-reel__track{font:800 var(--reel-size)/1.02 var(--sans);letter-spacing:-.055em}
+.reel-band .ok-reel__track .serif{font-weight:400;letter-spacing:-.03em}
+/* 2 · dos puertas en el cierre */
+.c-split{max-width:760px;margin-top:-6px}
+.c-split .ok-split__card{gap:10px;min-height:0;padding:26px 22px;border:1px solid transparent}
+.c-split .ok-split__card span.mono{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.c-split .ok-split__card strong{font:800 clamp(28px,3vw,44px)/.95 var(--sans);letter-spacing:-.05em}
+.c-split .ok-split__card strong .serif{font-weight:400}
+.c-split .ok-split__card em{font-style:normal;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:0;transform:translateY(-4px);transition:opacity .3s,transform .3s}
+.c-split .ok-split__card:hover em,.c-split .ok-split__card:focus-visible em{opacity:1;transform:none}
+.c-split .ok-split__card:hover,.c-split .ok-split__card:focus-visible{background:rgba(240,232,220,.06)!important;border-color:var(--line)}
+.c-split .ok-split__divider{border-color:rgba(240,232,220,.28)}
+.c-mail{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:-12px}
+.c-mail:hover{color:var(--cream)}
+@media (hover:none){.c-split .ok-split__card em{opacity:1;transform:none}}
+@media (max-width:640px){.c-split{width:100%}.c-split .ok-split__card{padding:18px}}
+/* 3 · botón del formulario: el punto rojo se queda, la tinta crece */
+.ez-discover{--d-surface:transparent;--d-text:var(--ink);--d-fill:var(--ink);--d-active:var(--cream);min-height:56px;border:1.5px solid var(--ink);backdrop-filter:none;font:600 15px var(--sans);letter-spacing:-.01em;animation:none}
+.ez-discover .ok-discover__fill{width:48px;inset:3px auto 3px 3px;box-shadow:none}
+.ez-discover .ok-discover__icon{width:54px;height:54px}
+.ez-discover .ok-discover__icon b{width:8px;height:8px;border-radius:50%;background:var(--red)}
+.ez-discover .ok-discover__text{padding:0 24px 0 6px}
+.ez-discover:hover .ok-discover__fill,.ez-discover:focus-visible .ok-discover__fill{width:calc(100% - 6px)}
+.ez-discover:hover .ok-discover__icon,.ez-discover:focus-visible .ok-discover__icon{transform:translateX(4px)}
+.ez-discover:disabled{opacity:.6;cursor:progress}
+/* guía */
+.demo-guide{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;display:flex;gap:4px;align-items:center;padding:6px;border-radius:99px;background:rgba(11,11,13,.86);color:var(--cream);border:1px solid var(--line);backdrop-filter:blur(10px);font-size:11px;white-space:nowrap;max-width:calc(100vw - 20px);overflow-x:auto}
+.demo-guide b{padding:0 10px;font-weight:500;color:var(--mute)}
+.demo-guide a{padding:8px 12px;border-radius:99px;color:inherit}
+.demo-guide a:hover{background:rgba(240,232,220,.1)}
+@media (max-width:640px){.demo-guide b{display:none}.demo-guide{font-size:10px}.demo-guide a{padding:8px 9px}}
+#cierre .c-line{display:none}

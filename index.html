@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B0B0D">
 <title>Ezyron · Automatización, IA y diseño web en Valladolid</title>
+<meta name="claude:search" content="Propuesta de la web de Ezyron, estudio de webs y automatización, con tres componentes animados añadidos: una columna de palabras que acelera con el scroll, dos tarjetas para elegir entre web o sistema en el cierre y un botón del formulario que se rellena de tinta. Una barra fija abajo lleva a cada cambio.">
 <meta name="description" content="Estudio de tecnología en Valladolid. Automatizamos procesos, creamos software a medida, aplicamos inteligencia artificial y diseñamos webs para empresas.">
 <link rel="canonical" href="https://ezyron.com/">
 <link rel="alternate" hreflang="es" href="https://ezyron.com/">
@@ -207,6 +208,8 @@
 <link rel="preload" href="fonts/inter-tight-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="css/consent.css">
+<link rel="stylesheet" href="css/obsidian-kit.css">
+<link rel="stylesheet" href="css/demo-obsidian.css">
 <style>
 :root{
   --ink:#0B0B0D; --ink-2:#141417; --cream:#F0E8DC; --cream-2:#E4DACB; --red:#E3232D; --red-deep:#B3141C;
@@ -748,6 +751,10 @@ form.lead-form{display:grid;gap:24px;align-content:start;background:var(--cream)
   <a href="#contacto" class="pill menu-btn"><i></i>Diagnóstico</a>
 </header>
 
+<aside class="demo-guide mono" aria-label="Guía de la demo">
+  <b>Demo · ObsidianUI</b>
+  <a href="#demo-1">1 Columna de palabras</a><a href="#cierre" data-demo2>2 Dos puertas</a><a href="#contacto">3 Botón del formulario</a>
+</aside>
 <main>
 
 <!-- 01 ORIGEN · el punto dibuja la O y la marca -->
@@ -996,8 +1003,14 @@ form.lead-form{display:grid;gap:24px;align-content:start;background:var(--cream)
   </div>
 </section>
 
-<div class="marquee" aria-hidden="true">
-  <span>Conecta <i></i> Automatiza <i></i> <span class="serif">Escala</span></span>
+<!-- DEMO 1 · Text reel (ObsidianUI): la cinta horizontal pasa a una columna de palabras que acelera con el scroll -->
+<div class="reel-band" id="demo-1">
+  <div class="ok-reel" data-text-reel>
+    <p class="ok-reel__prefix mono">Hacemos</p>
+    <div class="ok-reel__viewport"><div class="ok-reel__track"><div class="ok-reel__copy">
+      <div>Webs a medida</div><div>Sistemas</div><div>Automatizaciones</div><div>Asistentes <span class="serif">con IA</span></div><div>Paneles de gestión</div>
+    </div></div></div>
+  </div>
 </div>
 
 <!-- CIERRE -->
@@ -1009,10 +1022,13 @@ form.lead-form{display:grid;gap:24px;align-content:start;background:var(--cream)
       <span class="mono c-pre">Hablemos</span>
       <h2>Empecemos<br>por un <span class="serif">punto.</span></h2>
       <p class="c-line">Cuéntanos qué necesitas: una web, un sistema o una automatización.</p>
-      <div class="row">
-        <a class="btn dark" href="#contacto"><i></i>Pedir diagnóstico</a>
-        <a class="btn ghost" href="mailto:info.ezyron@gmail.com">Escribir por correo</a>
+      <!-- DEMO 2 · Split Showcase (ObsidianUI): dos puertas que ya dejan elegido el tipo de proyecto en el formulario -->
+      <div class="ok-split c-split" id="demo-2">
+        <a class="ok-split__card" href="#contacto" data-kind="Web"><span class="mono">Diseño · desarrollo · SEO</span><strong>Necesito<br>una <span class="serif">web</span></strong><em class="mono">Empezar →</em></a>
+        <span class="ok-split__divider" aria-hidden="true"></span>
+        <a class="ok-split__card" href="#contacto" data-kind="Automatización"><span class="mono">Automatización · software · IA</span><strong>Necesito<br>un <span class="serif">sistema</span></strong><em class="mono">Empezar →</em></a>
       </div>
+      <a class="c-mail mono" href="mailto:info.ezyron@gmail.com">o escríbenos: info.ezyron@gmail.com</a>
     </div>
   </div>
 </section>
@@ -1039,7 +1055,7 @@ form.lead-form{display:grid;gap:24px;align-content:start;background:var(--cream)
     <div class="lf"><label for="f-email">Email</label><input id="f-email" name="email" type="email" required placeholder="ana@empresa.com" autocomplete="email" aria-describedby="e-email"><small class="lf-err" id="e-email"></small></div>
     <div class="lf"><label for="f-tarea">Cuéntanos un poco más</label><textarea id="f-tarea" name="tarea" rows="3" required placeholder="Una web para mi negocio, con reservas y que se vea bien en el móvil…" aria-describedby="e-tarea"></textarea><small class="lf-err" id="e-tarea"></small></div>
     <div class="form-row">
-      <button class="btn dark" type="submit" id="lead-btn"><i></i><span>Pedir diagnóstico</span></button>
+      <!-- DEMO 3 · Discover Button (ObsidianUI): el punto rojo crece hasta llenar el botón (en tinta) --><button class="ok-discover ez-discover" type="submit" id="lead-btn"><i class="ok-discover__icon" aria-hidden="true"><b></b></i><span class="ok-discover__text">Pedir diagnóstico</span><i class="ok-discover__fill" aria-hidden="true"></i></button>
       <span class="note" id="lead-note">Llega directo a nuestro correo</span>
     </div>
     <p class="form-msg" id="form-msg" aria-live="polite"></p>
@@ -1090,5 +1106,8 @@ form.lead-form{display:grid;gap:24px;align-content:start;background:var(--cream)
 
 <script src="js/main.js?v=3"></script>
 <script src="js/laptop.js"></script>
+<script src="js/motion-kit.js"></script>
+<script src="js/obsidian-kit.js"></script>
+<script src="js/demo-obsidian.js"></script>
 </body>
 </html>

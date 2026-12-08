@@ -210,7 +210,7 @@
 <style>
 :root{
   --ink:#0B0B0D; --ink-2:#141417; --cream:#F0E8DC; --cream-2:#E4DACB; --red:#E3232D; --red-deep:#B3141C;
-  --line:rgba(240,232,220,.14); --mute:rgba(240,232,220,.56);
+  --line:rgba(240,232,220,.14); --mute:rgba(240,232,220,.64);
   --pad:clamp(20px,4.6vw,76px);
   --sans:'Inter Tight',system-ui,sans-serif; --serif:'Instrument Serif',Georgia,serif; --mono:'JetBrains Mono',ui-monospace,monospace;
   color-scheme:dark;
@@ -226,7 +226,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* grain */
 body::after{content:"";position:fixed;inset:-10%;pointer-events:none;z-index:90;opacity:.07;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
-  animation:grain 1.2s steps(6) infinite}
+  }
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
 
 .mono{font:500 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase}
@@ -253,7 +253,7 @@ body::after{content:"";position:fixed;inset:-10%;pointer-events:none;z-index:90;
 .nav.on-red .nav-links a::before{background:currentColor}
 .nav-links a:hover::before,.nav-links a.active::before{transform:translateY(-50%) scale(1)}
 .nav-links a.active{opacity:1}
-.pill{display:inline-flex;align-items:center;gap:10px;padding:11px 18px 11px 14px;border-radius:99px;border:1px solid currentColor;font:500 13px var(--sans);letter-spacing:-.01em;transition:background .3s,color .3s}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:12px 20px 12px 16px;border-radius:99px;border:1px solid currentColor;font:500 13px var(--sans);letter-spacing:-.01em;transition:background .3s,color .3s}
 .pill i{width:7px;height:7px;border-radius:50%;background:var(--red);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 .pill:hover i{transform:scale(1.6)}
 .nav.on-red .pill i{background:currentColor}
@@ -276,7 +276,7 @@ canvas.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
 .o-cta{display:flex;align-items:center;gap:22px;margin-top:22px;pointer-events:auto;flex-wrap:wrap}
 .o-link{font-size:15px;border-bottom:1px solid rgba(240,232,220,.5);padding:6px 0 2px}
 .o-link:hover{border-color:var(--red)}
-.btn.red{background:var(--red);color:var(--cream);padding:14px 22px 14px 18px}
+.btn.red{background:var(--red);color:var(--cream);padding:12px 24px 12px 20px}
 .btn.red i{width:8px;height:8px;border-radius:50%;background:var(--cream)}
 .h-hero{font:800 clamp(44px,7.4vw,128px)/.86 var(--sans);letter-spacing:-.055em}
 .h-hero .serif{font-weight:400;letter-spacing:-.03em;color:var(--cream)}
@@ -316,7 +316,8 @@ canvas.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
 /* Servicios arranca 100vh antes, debajo de Sistema: al salir el rojo de Sistema ya está Servicios con su contenido, sin pantalla roja vacía */
 #sistema{z-index:2}
 #servicios{height:460vh;margin-top:-100vh;margin-top:-100svh;scroll-margin-top:-100vh;z-index:1}
-#servicios .pin{background:var(--red);color:var(--ink)}
+#servicios .pin{background:var(--ink);color:var(--cream)}
+.sv-curtain{position:absolute;inset:0;z-index:0;pointer-events:none;clip-path:inset(100% 0 0 0)}
 .sv-word{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:900 clamp(80px,17vw,300px)/.8 var(--sans);letter-spacing:-.07em;white-space:nowrap;pointer-events:none;opacity:0;z-index:1}
 /* el dibujo va detrás de la palabra y suave, para que la palabra se lea entera */
 .sv-glyph{position:absolute;left:50%;top:50%;width:clamp(240px,34vmin,420px);aspect-ratio:1;margin:calc(clamp(240px,34vmin,420px)/-2) 0 0 calc(clamp(240px,34vmin,420px)/-2);pointer-events:none;z-index:0}
@@ -344,6 +345,9 @@ canvas.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
 .breathe{transform-box:fill-box;transform-origin:center;animation:breathe 3.2s ease-in-out infinite}
 @keyframes breathe{50%{transform:scale(1.12)}}
 .ripple{transform-box:fill-box;transform-origin:center;animation:ripple 3s cubic-bezier(.2,.6,.3,1) infinite}
+/* los glifos solo se mueven mientras se desliza la escena */
+#sv-pin .spin,#sv-pin .breathe,#sv-pin .ripple{animation-play-state:paused}
+#sv-pin.moving .spin,#sv-pin.moving .breathe,#sv-pin.moving .ripple{animation-play-state:running}
 @keyframes ripple{from{transform:scale(.25);opacity:.9}to{transform:scale(1);opacity:0}}
 
 /* MANIFIESTO */
@@ -371,7 +375,7 @@ canvas.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
 .m-title .serif{font-weight:400}
 .m-line{position:absolute;left:var(--pad);right:var(--pad);top:58%;height:1px;background:rgba(11,11,13,.18)}
 .m-line .fill{position:absolute;left:0;top:0;height:1px;width:100%;transform:scaleX(0);transform-origin:0 0;background:var(--ink)}
-.m-line .runner{position:absolute;top:0;left:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(227,35,45,.35);animation:pulse 1.8s infinite}
+.m-line .runner{position:absolute;top:0;left:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--red);}
 @keyframes pulse{70%{box-shadow:0 0 0 22px rgba(227,35,45,0)}100%{box-shadow:0 0 0 0 rgba(227,35,45,0)}}
 .m-step{position:absolute;top:58%;width:min(250px,22vw);transform:translateX(-4px);transition:opacity .5s}
 /* las cuatro etapas se leen siempre; la actual se marca con el punto rojo */
@@ -391,7 +395,7 @@ canvas.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
 
 /* CIERRE */
 #cierre{height:200vh}
-#cierre .pin{background:var(--ink);color:var(--ink)}
+#cierre .pin{background:var(--ink);color:var(--cream)}
 /* el punto se recorta con clip-path (vectorial): sigue nítido al crecer a pantalla completa, sin bordes pixelados */
 .c-dot{position:absolute;inset:0;background:var(--red);clip-path:circle(20px at 50% 50%)}
 .c-copy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 var(--pad);gap:34px}
@@ -399,11 +403,12 @@ canvas.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
 .c-line{font-size:clamp(16px,1.3vw,19px);max-width:40ch;margin-top:-10px}
 .c-copy h2 .serif{font-weight:400}
 .c-copy .row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
-.btn{display:inline-flex;align-items:center;gap:12px;padding:18px 26px 18px 22px;border-radius:99px;font:600 15px var(--sans);letter-spacing:-.01em;transition:transform .35s cubic-bezier(.3,1.5,.5,1),background .3s,color .3s}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 28px 16px 24px;border-radius:99px;font:600 15px var(--sans);letter-spacing:-.01em;transition:transform .35s cubic-bezier(.3,1.5,.5,1),background .3s,color .3s}
 .btn:hover{transform:translateY(-3px)}
-.btn.dark{background:var(--ink);color:var(--cream)}
+.btn.dark{background:var(--cream);color:var(--ink)}
+.lead-form .btn.dark{background:var(--ink);color:var(--cream)}
 .btn.dark i{width:8px;height:8px;border-radius:50%;background:var(--red)}
-.btn.ghost{border:1px solid var(--ink)}
+.btn.ghost{border:1px solid currentColor}
 .c-pre{color:var(--ink);opacity:.8}
 .c-intro{position:absolute;left:50%;top:calc(50% + 70px);transform:translateX(-50%);color:var(--mute);text-align:center}
 
@@ -423,7 +428,7 @@ html.loading{overflow:hidden}
 .loader{position:fixed;inset:0;z-index:95;background:radial-gradient(120% 90% at 50% 50%,#121215 0%,var(--ink) 60%);display:grid;place-items:center;transition:opacity .7s cubic-bezier(.16,1,.3,1),visibility .7s}
 .loader.out{opacity:0;visibility:hidden}
 .ld-core{position:relative;width:calc(min(100vw,100svh)*.084);aspect-ratio:1}
-.ld-core .ld-dot{position:absolute;inset:0;border-radius:50%;background:var(--red);box-shadow:0 0 30px rgba(227,35,45,.7);transform:scale(0);animation:ldIn 1s cubic-bezier(.34,1.56,.64,1) .15s forwards}
+.ld-core .ld-dot{position:absolute;inset:0;border-radius:50%;background:var(--red);transform:scale(0);animation:ldIn 1s cubic-bezier(.34,1.56,.64,1) .15s forwards}
 @keyframes ldIn{to{transform:scale(1)}}
 .ld-ring{position:absolute;left:50%;top:50%;width:520%;height:520%;transform:translate(-50%,-50%) rotate(-90deg);overflow:visible}
 .ld-ring circle{fill:none;stroke-width:.45}
@@ -490,13 +495,13 @@ input[type=range]:focus-visible{outline:2px solid var(--red);outline-offset:8px}
 .result .row b{display:block;font:800 clamp(28px,2.6vw,40px)/1 var(--sans);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .result .row span{font-size:14px;line-height:1.35;color:var(--mute);display:block;margin-top:6px}
 .calc-f{margin-top:20px;font-size:14px;line-height:1.5;color:var(--mute);max-width:52ch}
-.note{font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;opacity:.5;margin-top:20px;display:block}
+.note{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;opacity:.5;margin-top:20px;display:block}
 .btn.light{background:var(--red);color:var(--cream);margin-top:28px}
 .btn.light i{width:8px;height:8px;border-radius:50%;background:var(--cream)}
 
 /* ---------- v2 · CONTACTO (continúa el rojo del cierre) ---------- */
-.contact{background:var(--red);color:var(--ink);padding:clamp(70px,9vw,140px) var(--pad) clamp(90px,11vw,160px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,120px)}
-.contact .kick{color:var(--ink)}
+.contact{background:var(--ink-2);color:var(--cream);padding:clamp(70px,9vw,140px) var(--pad) clamp(90px,11vw,160px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,120px)}
+.contact .kick{color:var(--red)}
 .contact .side{display:flex;flex-direction:column;justify-content:space-between;gap:40px}
 .contact .side p{font-size:17px;max-width:36ch;opacity:.9}
 /* el formulario va sobre crema dentro del bloque rojo: contraste alto en etiquetas, campos y errores */
@@ -592,7 +597,7 @@ form.lead-form{display:grid;gap:24px;align-content:start;background:var(--cream)
 .lp-glass{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.04) 26%,transparent 42%)}
 .lp-shade{position:absolute;inset:0;background:var(--ink);opacity:1;pointer-events:none;z-index:4}
 .lp-back{transform:translateZ(calc(var(--ltt)*-1)) rotateY(180deg);background:linear-gradient(160deg,#1b1b1f,#111114)!important}
-.lp-back i{position:absolute;left:50%;top:50%;width:calc(var(--lw)*.06);aspect-ratio:1;border-radius:50%;background:var(--red);transform:translate(-50%,-50%);box-shadow:0 0 40px rgba(227,35,45,.7)}
+.lp-back i{position:absolute;left:50%;top:50%;width:calc(var(--lw)*.06);aspect-ratio:1;border-radius:50%;background:var(--red);transform:translate(-50%,-50%);}
 .lp-eT{left:calc(var(--lw)*.026);top:0;width:calc(100% - var(--lw)*.052);height:var(--ltt);transform-origin:50% 0;transform:rotateX(-90deg);border-radius:4px}
 .lp-eL,.lp-eR{top:calc(var(--lw)*.026);width:var(--ltt);height:calc(100% - var(--lw)*.026 - 5px);transform-origin:0 50%;transform:rotateY(90deg)}
 .lp-eL{left:0}.lp-eR{left:100%}
@@ -602,7 +607,7 @@ form.lead-form{display:grid;gap:24px;align-content:start;background:var(--cream)
 .lp-copy p{margin-top:16px;color:var(--mute);font-size:clamp(14px,1.05vw,16px);max-width:38ch}
 .lp-hint{position:absolute;right:calc(var(--pad) + 20px);bottom:calc(var(--pad)*.9);display:flex;flex-direction:column;align-items:flex-end;gap:10px;color:var(--mute);text-align:right;pointer-events:none;opacity:0}
 .lp-hint span{display:flex;align-items:center;gap:12px}
-.lp-dot{position:absolute;left:50%;top:50%;border-radius:50%;background:var(--red);box-shadow:0 0 30px rgba(227,35,45,.7);pointer-events:none}
+.lp-dot{position:absolute;left:50%;top:50%;border-radius:50%;background:var(--red);pointer-events:none}
 @media (max-width:900px){
   #webs{height:300vh}
   .lp-copy{left:var(--pad);right:var(--pad);max-width:none;bottom:calc(var(--pad) + 26px)}
@@ -663,7 +668,7 @@ form.lead-form{display:grid;gap:24px;align-content:start;background:var(--cream)
   .sv-head{display:none}
   .sv-glyph{top:42%}
   .sv-pager{left:var(--pad);right:var(--pad);bottom:6px;justify-content:space-between}
-  .sv-pager button{padding:10px 2px;font-size:10px}
+  .sv-pager button{padding:12px 2px;font-size:11px}
   .sv-info{bottom:calc(var(--pad) + 44px)}
   /* móvil: Método deja de estar fijado y se lee como una cronología vertical con las cuatro etapas */
   #metodo{height:auto!important}
@@ -864,6 +869,7 @@ form.lead-form{display:grid;gap:24px;align-content:start;background:var(--cream)
 <!-- 03 SERVICIOS · carrusel de color -->
 <section class="scrub" id="servicios" data-nav="dynamic">
   <div class="pin" id="sv-pin">
+    <div class="sv-curtain" id="sv-curtain" aria-hidden="true"></div>
     <h2 class="sv-head mono"><i></i>Servicios</h2>
 
     <div class="sv-word" data-i="0" aria-hidden="true">AUTOMATIZA</div>
@@ -882,7 +888,7 @@ form.lead-form{display:grid;gap:24px;align-content:start;background:var(--cream)
         </g>
         <circle r="104" fill="none" stroke="currentColor" stroke-width="2"/>
         <g class="spin f"><circle r="70" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="110 330"/></g>
-        <circle class="breathe" r="34" fill="var(--cream)"/>
+        <circle class="breathe" r="34" fill="var(--red)"/>
       </svg>
     </div>
     <!-- glyph 2 · sistemas -->
@@ -933,10 +939,10 @@ form.lead-form{display:grid;gap:24px;align-content:start;background:var(--cream)
     <div class="sv-stat mono" data-i="2">Sobre tus documentos · con revisión humana</div>
     <div class="sv-stat mono" data-i="3">Navegación clara · una acción principal</div>
 
-    <div class="sv-info" data-i="0"><span class="mono">01 / 04 — Automatización de procesos</span><h3>Pedidos, facturas e informes, automáticos.</h3><p>Validación de datos, alertas ante incidencias y registro de cada paso. Tú decides qué se automatiza y qué revisa una persona.</p><p class="sv-tags mono">Flujos · integraciones · alertas</p></div>
-    <div class="sv-info" data-i="1"><span class="mono">02 / 04 — Sistemas a medida</span><h3>Software con la forma de tu empresa.</h3><p>Gestiona pedidos, permisos o incidencias desde un único panel, construido alrededor de cómo trabajas.</p><p class="sv-tags mono">Paneles · herramientas internas · APIs</p></div>
-    <div class="sv-info" data-i="2"><span class="mono">03 / 04 — IA para empresas</span><h3>Asistentes que trabajan con tus documentos.</h3><p>Consultan tus documentos, clasifican solicitudes y preparan respuestas con su fuente, con revisión humana cuando corresponde.</p><p class="sv-tags mono">Documentos · clasificación · respuestas</p></div>
-    <div class="sv-info" data-i="3"><span class="mono">04 / 04 — Diseño web</span><h3>Webs claras, con una acción principal.</h3><p>Diseño responsive con navegación clara: prototipo, desarrollo, pruebas en móvil, publicación y el soporte que acordemos.</p><p class="sv-tags mono">Prototipo · desarrollo · publicación · soporte</p></div>
+    <div class="sv-info" data-i="0"><span class="mono">01 / 04 — Automatización de procesos</span><h3>Pedidos, facturas e informes, automáticos</h3><p>Validación de datos, alertas ante incidencias y registro de cada paso. Tú decides qué se automatiza y qué revisa una persona.</p><p class="sv-tags mono">Flujos · integraciones · alertas</p></div>
+    <div class="sv-info" data-i="1"><span class="mono">02 / 04 — Sistemas a medida</span><h3>Software con la forma de tu empresa</h3><p>Gestiona pedidos, permisos o incidencias desde un único panel, construido alrededor de cómo trabajas.</p><p class="sv-tags mono">Paneles · herramientas internas · APIs</p></div>
+    <div class="sv-info" data-i="2"><span class="mono">03 / 04 — IA para empresas</span><h3>Asistentes que trabajan con tus documentos</h3><p>Consultan tus documentos, clasifican solicitudes y preparan respuestas con su fuente, con revisión humana cuando corresponde.</p><p class="sv-tags mono">Documentos · clasificación · respuestas</p></div>
+    <div class="sv-info" data-i="3"><span class="mono">04 / 04 — Diseño web</span><h3>Webs claras, con una acción principal</h3><p>Diseño responsive con navegación clara: prototipo, desarrollo, pruebas en móvil, publicación y el soporte que acordemos.</p><p class="sv-tags mono">Prototipo · desarrollo · publicación · soporte</p></div>
 
     <nav class="sv-pager mono" aria-label="Los cuatro servicios"><button type="button" data-i="0"><i></i>Automatización</button><button type="button" data-i="1"><i></i>Sistemas</button><button type="button" data-i="2"><i></i>IA</button><button type="button" data-i="3"><i></i>Web</button></nav>
   </div>
@@ -1011,8 +1017,8 @@ form.lead-form{display:grid;gap:24px;align-content:start;background:var(--cream)
   </div>
 </section>
 
-<!-- PETICIÓN · formulario mínimo, sigue el rojo del cierre (match cut) -->
-<section class="contact" id="contacto" data-nav="red">
+<!-- PETICIÓN · formulario mínimo, en tinta: el rojo queda solo para el punto -->
+<section class="contact" id="contacto" data-nav="dark">
   <div class="side">
     <div>
       <span class="kick mono" data-scramble>Diagnóstico</span>
@@ -1082,7 +1088,7 @@ form.lead-form{display:grid;gap:24px;align-content:start;background:var(--cream)
 </footer>
 <script src="js/consent.js" defer></script>
 
-<script src="js/main.js"></script>
+<script src="js/main.js?v=3"></script>
 <script src="js/laptop.js"></script>
 </body>
 </html>

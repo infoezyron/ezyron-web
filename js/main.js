@@ -77,7 +77,7 @@ function drawS1(p,t){
     ctx.fillStyle=CREAM;ctx.fill(PP.O,'evenodd');ctx.restore();
     if(oT<1){ // bright head
       const hx=DX+Math.cos(a1)*60.5, hy=DY+Math.sin(a1)*58.5;
-      ctx.save();ctx.translate(hx,hy);ctx.beginPath();ctx.arc(0,0,3.2,0,Math.PI*2);ctx.fillStyle=RED;ctx.shadowColor=RED;ctx.shadowBlur=24/s*.2+12;ctx.fill();ctx.restore();
+      ctx.save();ctx.translate(hx,hy);ctx.beginPath();ctx.arc(0,0,3.2,0,Math.PI*2);ctx.fillStyle=RED;ctx.fill();ctx.restore();
     }
   }
   // letters
@@ -90,7 +90,7 @@ function drawS1(p,t){
 
   // the dot
   const breath=1+.04*Math.sin(t*2.1);
-  ctx.save();ctx.shadowColor='rgba(227,35,45,.7)';ctx.shadowBlur=30;
+  ctx.save();
   dot(ctx,dx,dy,16*s*intro*breath);ctx.restore();
 }
 
@@ -148,7 +148,7 @@ function drawS2(p,t){
     // packet along spoke
     const u=((t*.45+i*.37+p*2.5)%1), dir=i%2;const uu=dir?u:1-u;
     const px=lerp(hx,n.x,uu), py=lerp(hy,n.y,uu);
-    if(spA>.05){ctx.save();ctx.shadowColor=RED;ctx.shadowBlur=10;dot(ctx,px,py,2.6*clamp(n.e)*spA);ctx.restore();}
+    if(spA>.05){ctx.save();dot(ctx,px,py,2.6*clamp(n.e)*spA);ctx.restore();}
   });
   // loop ring
   const packets=[];
@@ -161,7 +161,7 @@ function drawS2(p,t){
       const x=hx+Math.cos(a)*rS, y=hy+Math.sin(a)*rS;packets.push([x,y]);
       // tail
       for(let q=1;q<10;q++){const aa=a-q*.035;dot(ctx,hx+Math.cos(aa)*rS,hy+Math.sin(aa)*rS,(3.2-q*.28)*morph*fade,`rgba(227,35,45,${(1-q/10)*.5*morph*fade})`);}
-      ctx.save();ctx.shadowColor=RED;ctx.shadowBlur=14;dot(ctx,x,y,3.4*morph*fade);ctx.restore();
+      ctx.save();dot(ctx,x,y,3.4*morph*fade);ctx.restore();
     }
     // rotating gear around hub
     ctx.save();ctx.translate(hx,hy);ctx.rotate(t*.6+p*6);ctx.setLineDash([3,6]);ctx.beginPath();ctx.arc(0,0,R0*2.3,0,Math.PI*2);ctx.strokeStyle=`rgba(240,232,220,${.5*morph*fade})`;ctx.stroke();ctx.restore();
@@ -182,12 +182,11 @@ function drawS2(p,t){
   ctx.textAlign='left';ctx.lineWidth=1;
 
   // hub
-  const big=ease(seg(p,.9,1));
-  const hr=lerp(R0*(1+.05*Math.sin(t*2.1)),Math.hypot(W,H)*.75,big);
+  const hr=R0; // el punto se queda en su tamaño: el rojo no inunda la pantalla
   // el velo lateral se funde a la vez que crece el rojo (sin corte); el rojo llena la pantalla justo antes del relevo, con el contador visible
   S2.cv.parentElement.style.setProperty('--veil',(1-ease(seg(p,.89,.96))).toFixed(3));
-  pulses(ctx,hx,hy,R0,t,(1-morph)*fade*.8);
-  ctx.save();ctx.shadowColor='rgba(227,35,45,.7)';ctx.shadowBlur=30*(1-big);dot(ctx,hx,hy,hr);ctx.restore();
+  pulses(ctx,hx,hy,R0,t,(1-morph)*fade*.8*MOV);
+  ctx.save();dot(ctx,hx,hy,hr);ctx.restore();
 }
 
 /* ---------- sections & scroll engine ---------- */
@@ -218,8 +217,8 @@ function applyFades(s){
 }
 
 /* services */
-const SV=[{bg:'#E3232D',fg:'#0B0B0D',dot:'cream'},{bg:'#0B0B0D',fg:'#F0E8DC'},{bg:'#F0E8DC',fg:'#0B0B0D'},{bg:'#141417',fg:'#F0E8DC'}];
-const svPin=document.getElementById('sv-pin');
+const SV=[{bg:'#0B0B0D',fg:'#F0E8DC'},{bg:'#141417',fg:'#F0E8DC'},{bg:'#F0E8DC',fg:'#0B0B0D'},{bg:'#0B0B0D',fg:'#F0E8DC'}];
+const svPin=document.getElementById('sv-pin'),svCurtain=document.getElementById('sv-curtain');
 const svQ=sel=>[...svPin.querySelectorAll(sel)];
 const svWords=svQ('.sv-word'),svGlyphs=svQ('.sv-glyph'),svInfo=svQ('.sv-info'),svStat=svQ('.sv-stat'),svDots=svQ('.sv-pager button');
 let svState={bgLight:false,onRed:true,cur:0};
@@ -229,19 +228,21 @@ function drawServices(p){
   const i0=Math.floor(x), f=x-i0;
   const h=i0+ease(clamp((f-.22)/.56)); // hold then move
   const a=Math.min(N-1,Math.floor(h)), b=Math.min(N-1,a+1), ft=h-a;
-  const bgNow=mix(SV[a].bg,SV[b].bg,ft);
-  svPin.style.background=bgNow;
-  svPin.style.color=mix(SV[a].fg,SV[b].fg,ft);
+  // cortina que sube con el color del siguiente servicio: nunca pasa por un gris intermedio
+  svPin.style.background=SV[a].bg;
+  svCurtain.style.background=SV[b].bg;
+  svCurtain.style.clipPath=`inset(${((1-ft)*100).toFixed(2)}% 0 0 0)`;
+  svPin.style.color=(ft<.5?SV[a]:SV[b]).fg;
+  const top=SV[ft>.94?b:a].bg,bgNow=mix(top,top,0); // color que hay detrás de la cabecera
   const cur=Math.round(h);
   // la cabecera sigue al color que hay de verdad detrás en cada instante (no al servicio redondeado)
-  svState.bgLight=lum(bgNow)>.5;svState.onRed=a===0&&ft<.5;svState.cur=cur;
+  svState.bgLight=lum(bgNow)>.5;svState.onRed=false;svState.cur=cur;
   svDots.forEach((d,i)=>d.setAttribute('aria-current',i===cur?'true':'false'));
   const vh=innerHeight;
   for(let i=0;i<N;i++){
     const d=h-i, ad=Math.abs(d);
     const g=svGlyphs[i];
     g.style.transform=`perspective(900px) rotateY(${(LEAN.x*12).toFixed(2)}deg) rotateX(${(-LEAN.y*12).toFixed(2)}deg) translateY(${(-d*vh*.72).toFixed(1)}px) rotate(${(d*-28).toFixed(1)}deg) scale(${(1-Math.min(ad,1)*.28).toFixed(3)})`;
-    g.style.filter=ad>.02?`blur(${Math.min(ad*16,14).toFixed(1)}px)`:'none';
     g.style.opacity=((1-clamp(ad-.6)*2.5)*.32).toFixed(3);
     const w=svWords[i];
     // relevo rápido a mitad de camino: siempre hay un servicio que se lee entero, nunca un tramo vacío
@@ -287,10 +288,11 @@ const cDot=document.getElementById('c-dot');
 let closeRed=false;
 function drawClose(p){
   const W=innerWidth,H=innerHeight,diag=Math.hypot(W,H);
-  const g=ease(seg(p,.12,.55));
-  const sc=lerp(1,diag/40*1.05,g)*(1+.05*Math.sin(perf()*2.1)*(1-g));
-  cDot.style.clipPath=`circle(${(20*sc).toFixed(2)}px at 50% 50%)`;
-  closeRed=20*sc>Math.hypot(W/2,H/2-40); // el rojo ya cubre la cabecera
+  // el punto no inunda la pantalla (rojo ≤3 %): crece un poco y sube para dejar sitio al titular
+  const g=ease(seg(p,.12,.5));
+  const r=lerp(20,isMobile()?14:18,g), y=lerp(H/2,H/2-Math.min(H*.36,320),g);
+  cDot.style.clipPath=`circle(${r.toFixed(2)}px at 50% ${y.toFixed(1)}px)`;
+  closeRed=false;
 }
 const perf=()=>performance.now()/1000;
 
@@ -329,17 +331,22 @@ svDots.forEach((b,i)=>b.addEventListener('click',()=>goTo(byId.servicios,i/(SV.l
 
 /* ---------- main loop ---------- */
 addEventListener('resize',()=>{S1.fit();S2.fit();});
+let svMoving=null,lastScroll=-1,MOV=0;
+addEventListener('scroll',()=>{lastScroll=perf();},{passive:true});
 function frame(){
   const t=perf();
+  MOV+=((t-lastScroll<.25?1:0)-MOV)*.08;
   readProgress();
   secs.forEach(s=>{s.sp+= (s.p-s.sp)*(SNAP||RM?1:.12); s.sp=clamp(s.sp,s.p-.035,s.p+.035); if(Math.abs(s.p-s.sp)<1e-4)s.sp=s.p;});
   const o=byId.origen,s2=byId.sistema,sv=byId.servicios,me=byId.metodo,cl=byId.cierre;
   if(o.vis){drawS1(o.sp,t);applyFades(o);}
-  // al soltarse, Sistema (ya todo rojo) se desvanece y deja ver Servicios, que espera fijado debajo
+  // al soltarse, Sistema se desvanece y deja ver Servicios, que espera fijado debajo
   s2.el.firstElementChild.style.opacity=(1-sst(seg(s2.leave,0,.4))).toFixed(3);
   if(s2.vis){drawS2(s2.sp,t);applyFades(s2);
     const ci=s2.sp<.34?0:s2.sp<.64?1:2;sIdx.forEach((e,i)=>e.setAttribute('aria-current',i===ci?'step':'false'));}
-  if(sv.vis)drawServices(sv.sp);
+  if(sv.vis){drawServices(sv.sp);
+    const mv=Math.abs(sv.p-sv.sp)>2e-4||t-lastScroll<.25;
+    if(mv!==svMoving){svMoving=mv;svPin.classList.toggle('moving',mv);svPin.querySelectorAll('svg').forEach(s=>mv?s.unpauseAnimations():s.pauseAnimations());}}
   if(me.vis)drawMethod(me.sp);
   if(cl.vis){drawClose(cl.sp);applyFades(cl);}
   navTheme();
@@ -388,7 +395,7 @@ const scr=new IntersectionObserver(es=>es.forEach(e=>{
   },30);
 }),{threshold:.5});
 document.querySelectorAll('[data-scramble]').forEach(el=>{
-  const txt=el.textContent;el.dataset.final=txt;if(RM)return;
+  const txt=el.textContent;el.dataset.final=txt;return; // sin letras revueltas: la etiqueta se lee desde el primer momento
   el.textContent='';
   const real=document.createElement('span');real.className='sr-only';real.textContent=txt;
   const vis=document.createElement('span');vis.className='scr-v';vis.setAttribute('aria-hidden','true');vis.textContent=txt;
